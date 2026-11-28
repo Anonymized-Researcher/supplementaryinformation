@@ -1,0 +1,5 @@
+primary_profile,alt_profile,n,comparison
+Profile_1,Profile_1,400,5min_vs_3min
+Profile_2,Profile_1,110,5min_vs_3min
+Profile_1,Profile_2,79,5min_vs_3min
+Profile_2,Profile_2,12,5min_vs_3min

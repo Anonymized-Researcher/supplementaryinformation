@@ -1,0 +1,7 @@
+task_language,srl_profile,N,language_total,profile_within_language_prop
+English,Profile_1,243,314,0.773885350318471
+English,Profile_2,71,314,0.226114649681529
+Simplified Chinese,Profile_1,181,211,0.85781990521327
+Simplified Chinese,Profile_2,30,211,0.14218009478673
+Portuguese,Profile_1,55,76,0.723684210526316
+Portuguese,Profile_2,21,76,0.276315789473684

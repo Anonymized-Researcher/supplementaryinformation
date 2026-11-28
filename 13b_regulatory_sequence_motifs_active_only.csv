@@ -1,0 +1,235 @@
+srl_profile,motif,learner_count,profile_n,support,ngram
+Profile_1,Searching -> Searching,396,479,0.826722338204593,2
+Profile_1,Searching -> Monitoring_Time_Constraints,188,479,0.392484342379958,2
+Profile_1,Monitoring_Time_Constraints -> Searching,139,479,0.290187891440501,2
+Profile_1,Searching -> Monitoring_Text_Annotations,105,479,0.219206680584551,2
+Profile_1,Monitoring_Text_Annotations -> Searching,100,479,0.208768267223382,2
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Time_Constraints,94,479,0.196242171189979,2
+Profile_1,Searching -> Surveying_Available_Resources,76,479,0.15866388308977,2
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Text_Annotations,61,479,0.127348643006263,2
+Profile_1,Surveying_Available_Resources -> Searching,54,479,0.112734864300626,2
+Profile_1,Surveying_Task_Requirement -> Searching,54,479,0.112734864300626,2
+Profile_1,Surveying_Available_Resources -> Monitoring_Time_Constraints,23,479,0.0480167014613779,2
+Profile_1,Searching -> Standards,21,479,0.0438413361169102,2
+Profile_1,Searching -> Surveying_Task_Requirement,19,479,0.0396659707724426,2
+Profile_1,Monitoring_Time_Constraints -> Surveying_Available_Resources,19,479,0.0396659707724426,2
+Profile_1,Standards -> Searching,17,479,0.035490605427975,2
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Time_Constraints,16,479,0.0334029227557411,2
+Profile_1,Surveying_Available_Resources -> Surveying_Available_Resources,15,479,0.0313152400835073,2
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Text_Annotations,14,479,0.0292275574112735,2
+Profile_1,Surveying_Task_Requirement -> Monitoring_Text_Annotations,13,479,0.0271398747390397,2
+Profile_1,Surveying_Task_Requirement -> Surveying_Task_Requirement,11,479,0.022964509394572,2
+Profile_1,Surveying_Available_Resources -> Monitoring_Text_Annotations,8,479,0.0167014613778706,2
+Profile_1,Surveying_Task_Requirement -> Monitoring_Time_Constraints,7,479,0.0146137787056367,2
+Profile_1,Standards -> Monitoring_Time_Constraints,7,479,0.0146137787056367,2
+Profile_1,Monitoring_Time_Constraints -> Standards,6,479,0.0125260960334029,2
+Profile_1,Monitoring_Text_Annotations -> Surveying_Available_Resources,5,479,0.0104384133611691,2
+Profile_1,Standards -> Monitoring_Text_Annotations,5,479,0.0104384133611691,2
+Profile_1,Surveying_Available_Resources -> Surveying_Task_Requirement,4,479,0.00835073068893528,2
+Profile_1,Surveying_Task_Requirement -> Surveying_Available_Resources,4,479,0.00835073068893528,2
+Profile_1,Standards -> Surveying_Available_Resources,2,479,0.00417536534446764,2
+Profile_1,Monitoring_Text_Annotations -> Standards,2,479,0.00417536534446764,2
+Profile_1,Surveying_Available_Resources -> Standards,1,479,0.00208768267223382,2
+Profile_1,Surveying_Task_Requirement -> Standards,1,479,0.00208768267223382,2
+Profile_1,Monitoring_Time_Constraints -> Surveying_Task_Requirement,1,479,0.00208768267223382,2
+Profile_1,Standards -> Standards,1,479,0.00208768267223382,2
+Profile_1,Searching -> Searching -> Searching,271,479,0.565762004175365,3
+Profile_1,Searching -> Searching -> Monitoring_Time_Constraints,119,479,0.248434237995825,3
+Profile_1,Searching -> Monitoring_Time_Constraints -> Searching,73,479,0.152400835073069,3
+Profile_1,Monitoring_Time_Constraints -> Searching -> Searching,69,479,0.144050104384134,3
+Profile_1,Monitoring_Text_Annotations -> Searching -> Searching,59,479,0.123173277661795,3
+Profile_1,Searching -> Monitoring_Text_Annotations -> Searching,55,479,0.11482254697286,3
+Profile_1,Searching -> Searching -> Monitoring_Text_Annotations,46,479,0.0960334029227557,3
+Profile_1,Searching -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,45,479,0.0939457202505219,3
+Profile_1,Monitoring_Time_Constraints -> Searching -> Monitoring_Time_Constraints,35,479,0.0730688935281837,3
+Profile_1,Searching -> Searching -> Surveying_Available_Resources,35,479,0.0730688935281837,3
+Profile_1,Searching -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,32,479,0.0668058455114822,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Searching,31,479,0.0647181628392484,3
+Profile_1,Surveying_Task_Requirement -> Searching -> Searching,30,479,0.0626304801670146,3
+Profile_1,Surveying_Available_Resources -> Searching -> Searching,28,479,0.058455114822547,3
+Profile_1,Searching -> Surveying_Available_Resources -> Searching,26,479,0.0542797494780793,3
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,26,479,0.0542797494780793,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,26,479,0.0542797494780793,3
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Searching,21,479,0.0438413361169102,3
+Profile_1,Monitoring_Text_Annotations -> Searching -> Monitoring_Text_Annotations,20,479,0.0417536534446764,3
+Profile_1,Searching -> Searching -> Standards,12,479,0.0250521920668058,3
+Profile_1,Monitoring_Text_Annotations -> Searching -> Monitoring_Time_Constraints,12,479,0.0250521920668058,3
+Profile_1,Searching -> Surveying_Task_Requirement -> Searching,10,479,0.0208768267223382,3
+Profile_1,Searching -> Surveying_Available_Resources -> Monitoring_Time_Constraints,10,479,0.0208768267223382,3
+Profile_1,Searching -> Standards -> Searching,10,479,0.0208768267223382,3
+Profile_1,Searching -> Surveying_Available_Resources -> Surveying_Available_Resources,9,479,0.0187891440501044,3
+Profile_1,Searching -> Monitoring_Time_Constraints -> Surveying_Available_Resources,9,479,0.0187891440501044,3
+Profile_1,Monitoring_Text_Annotations -> Searching -> Surveying_Available_Resources,7,479,0.0146137787056367,3
+Profile_1,Monitoring_Time_Constraints -> Surveying_Available_Resources -> Monitoring_Time_Constraints,7,479,0.0146137787056367,3
+Profile_1,Surveying_Available_Resources -> Monitoring_Time_Constraints -> Searching,7,479,0.0146137787056367,3
+Profile_1,Monitoring_Time_Constraints -> Surveying_Available_Resources -> Searching,6,479,0.0125260960334029,3
+Profile_1,Standards -> Searching -> Searching,6,479,0.0125260960334029,3
+Profile_1,Surveying_Task_Requirement -> Surveying_Task_Requirement -> Searching,6,479,0.0125260960334029,3
+Profile_1,Monitoring_Time_Constraints -> Searching -> Surveying_Available_Resources,6,479,0.0125260960334029,3
+Profile_1,Searching -> Monitoring_Time_Constraints -> Monitoring_Text_Annotations,5,479,0.0104384133611691,3
+Profile_1,Standards -> Searching -> Monitoring_Time_Constraints,5,479,0.0104384133611691,3
+Profile_1,Surveying_Task_Requirement -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,5,479,0.0104384133611691,3
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Surveying_Available_Resources,5,479,0.0104384133611691,3
+Profile_1,Searching -> Monitoring_Text_Annotations -> Monitoring_Time_Constraints,5,479,0.0104384133611691,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Monitoring_Time_Constraints,5,479,0.0104384133611691,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Time_Constraints -> Searching,5,479,0.0104384133611691,3
+Profile_1,Surveying_Available_Resources -> Surveying_Available_Resources -> Searching,5,479,0.0104384133611691,3
+Profile_1,Surveying_Task_Requirement -> Monitoring_Text_Annotations -> Searching,5,479,0.0104384133611691,3
+Profile_1,Searching -> Standards -> Monitoring_Time_Constraints,4,479,0.00835073068893528,3
+Profile_1,Searching -> Surveying_Available_Resources -> Monitoring_Text_Annotations,4,479,0.00835073068893528,3
+Profile_1,Surveying_Task_Requirement -> Searching -> Monitoring_Text_Annotations,4,479,0.00835073068893528,3
+Profile_1,Surveying_Available_Resources -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,3,479,0.00626304801670146,3
+Profile_1,Monitoring_Time_Constraints -> Surveying_Available_Resources -> Surveying_Available_Resources,3,479,0.00626304801670146,3
+Profile_1,Surveying_Task_Requirement -> Searching -> Surveying_Available_Resources,3,479,0.00626304801670146,3
+Profile_1,Surveying_Available_Resources -> Monitoring_Text_Annotations -> Searching,3,479,0.00626304801670146,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Time_Constraints -> Monitoring_Text_Annotations,3,479,0.00626304801670146,3
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Text_Annotations -> Searching,3,479,0.00626304801670146,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,3,479,0.00626304801670146,3
+Profile_1,Surveying_Available_Resources -> Searching -> Monitoring_Time_Constraints,3,479,0.00626304801670146,3
+Profile_1,Surveying_Available_Resources -> Searching -> Surveying_Available_Resources,3,479,0.00626304801670146,3
+Profile_1,Surveying_Available_Resources -> Monitoring_Time_Constraints -> Surveying_Available_Resources,3,479,0.00626304801670146,3
+Profile_1,Surveying_Available_Resources -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,3,479,0.00626304801670146,3
+Profile_1,Surveying_Task_Requirement -> Searching -> Standards,3,479,0.00626304801670146,3
+Profile_1,Standards -> Monitoring_Text_Annotations -> Searching,3,479,0.00626304801670146,3
+Profile_1,Surveying_Available_Resources -> Surveying_Task_Requirement -> Searching,2,479,0.00417536534446764,3
+Profile_1,Surveying_Task_Requirement -> Searching -> Monitoring_Time_Constraints,2,479,0.00417536534446764,3
+Profile_1,Monitoring_Time_Constraints -> Standards -> Searching,2,479,0.00417536534446764,3
+Profile_1,Surveying_Available_Resources -> Surveying_Available_Resources -> Monitoring_Time_Constraints,2,479,0.00417536534446764,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Surveying_Available_Resources,2,479,0.00417536534446764,3
+Profile_1,Surveying_Available_Resources -> Searching -> Standards,2,479,0.00417536534446764,3
+Profile_1,Monitoring_Time_Constraints -> Searching -> Monitoring_Text_Annotations,2,479,0.00417536534446764,3
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,2,479,0.00417536534446764,3
+Profile_1,Searching -> Monitoring_Time_Constraints -> Standards,2,479,0.00417536534446764,3
+Profile_1,Surveying_Task_Requirement -> Monitoring_Time_Constraints -> Searching,2,479,0.00417536534446764,3
+Profile_1,Surveying_Available_Resources -> Searching -> Monitoring_Text_Annotations,2,479,0.00417536534446764,3
+Profile_1,Surveying_Task_Requirement -> Surveying_Available_Resources -> Searching,2,479,0.00417536534446764,3
+Profile_1,Standards -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,2,479,0.00417536534446764,3
+Profile_1,Searching -> Monitoring_Text_Annotations -> Surveying_Available_Resources,2,479,0.00417536534446764,3
+Profile_1,Monitoring_Text_Annotations -> Surveying_Available_Resources -> Searching,2,479,0.00417536534446764,3
+Profile_1,Surveying_Task_Requirement -> Surveying_Available_Resources -> Monitoring_Text_Annotations,1,479,0.00208768267223382,3
+Profile_1,Surveying_Available_Resources -> Monitoring_Text_Annotations -> Surveying_Available_Resources,1,479,0.00208768267223382,3
+Profile_1,Surveying_Task_Requirement -> Monitoring_Time_Constraints -> Surveying_Available_Resources,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Time_Constraints -> Surveying_Available_Resources -> Monitoring_Text_Annotations,1,479,0.00208768267223382,3
+Profile_1,Standards -> Monitoring_Text_Annotations -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_1,Surveying_Task_Requirement -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Standards,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Time_Constraints -> Monitoring_Text_Annotations -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_1,Searching -> Surveying_Task_Requirement -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_1,Surveying_Task_Requirement -> Surveying_Available_Resources -> Standards,1,479,0.00208768267223382,3
+Profile_1,Surveying_Available_Resources -> Standards -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_1,Surveying_Available_Resources -> Surveying_Available_Resources -> Monitoring_Text_Annotations,1,479,0.00208768267223382,3
+Profile_1,Standards -> Monitoring_Time_Constraints -> Searching,1,479,0.00208768267223382,3
+Profile_1,Surveying_Task_Requirement -> Standards -> Searching,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Time_Constraints -> Searching -> Standards,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Time_Constraints -> Surveying_Task_Requirement -> Searching,1,479,0.00208768267223382,3
+Profile_1,Searching -> Surveying_Task_Requirement -> Monitoring_Text_Annotations,1,479,0.00208768267223382,3
+Profile_1,Searching -> Standards -> Surveying_Available_Resources,1,479,0.00208768267223382,3
+Profile_1,Standards -> Surveying_Available_Resources -> Searching,1,479,0.00208768267223382,3
+Profile_1,Surveying_Task_Requirement -> Surveying_Task_Requirement -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Time_Constraints -> Standards -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Standards,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Text_Annotations -> Standards -> Monitoring_Text_Annotations,1,479,0.00208768267223382,3
+Profile_1,Searching -> Surveying_Task_Requirement -> Surveying_Task_Requirement,1,479,0.00208768267223382,3
+Profile_1,Monitoring_Text_Annotations -> Searching -> Standards,1,479,0.00208768267223382,3
+Profile_1,Searching -> Surveying_Task_Requirement -> Surveying_Available_Resources,1,479,0.00208768267223382,3
+Profile_1,Surveying_Task_Requirement -> Surveying_Task_Requirement -> Surveying_Task_Requirement,1,479,0.00208768267223382,3
+Profile_1,Standards -> Monitoring_Time_Constraints -> Standards,1,479,0.00208768267223382,3
+Profile_1,Standards -> Searching -> Monitoring_Text_Annotations,1,479,0.00208768267223382,3
+Profile_1,Searching -> Standards -> Standards,1,479,0.00208768267223382,3
+Profile_1,Standards -> Standards -> Monitoring_Time_Constraints,1,479,0.00208768267223382,3
+Profile_2,Searching -> Monitoring_Time_Constraints,92,122,0.754098360655738,2
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Time_Constraints,91,122,0.745901639344262,2
+Profile_2,Searching -> Searching,84,122,0.688524590163934,2
+Profile_2,Monitoring_Time_Constraints -> Searching,74,122,0.60655737704918,2
+Profile_2,Searching -> Monitoring_Text_Annotations,23,122,0.188524590163934,2
+Profile_2,Surveying_Task_Requirement -> Searching,21,122,0.172131147540984,2
+Profile_2,Monitoring_Text_Annotations -> Searching,17,122,0.139344262295082,2
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Text_Annotations,15,122,0.122950819672131,2
+Profile_2,Surveying_Available_Resources -> Searching,12,122,0.0983606557377049,2
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Time_Constraints,11,122,0.0901639344262295,2
+Profile_2,Surveying_Available_Resources -> Monitoring_Time_Constraints,9,122,0.0737704918032787,2
+Profile_2,Monitoring_Time_Constraints -> Surveying_Available_Resources,9,122,0.0737704918032787,2
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Text_Annotations,8,122,0.0655737704918033,2
+Profile_2,Searching -> Surveying_Available_Resources,7,122,0.0573770491803279,2
+Profile_2,Standards -> Searching,5,122,0.040983606557377,2
+Profile_2,Searching -> Surveying_Task_Requirement,5,122,0.040983606557377,2
+Profile_2,Surveying_Available_Resources -> Surveying_Available_Resources,4,122,0.0327868852459016,2
+Profile_2,Searching -> Standards,4,122,0.0327868852459016,2
+Profile_2,Surveying_Task_Requirement -> Monitoring_Text_Annotations,4,122,0.0327868852459016,2
+Profile_2,Monitoring_Time_Constraints -> Standards,3,122,0.0245901639344262,2
+Profile_2,Surveying_Task_Requirement -> Surveying_Task_Requirement,3,122,0.0245901639344262,2
+Profile_2,Monitoring_Text_Annotations -> Surveying_Available_Resources,3,122,0.0245901639344262,2
+Profile_2,Surveying_Task_Requirement -> Monitoring_Time_Constraints,2,122,0.0163934426229508,2
+Profile_2,Standards -> Monitoring_Time_Constraints,2,122,0.0163934426229508,2
+Profile_2,Standards -> Standards,1,122,0.00819672131147541,2
+Profile_2,Monitoring_Time_Constraints -> Surveying_Task_Requirement,1,122,0.00819672131147541,2
+Profile_2,Monitoring_Text_Annotations -> Standards,1,122,0.00819672131147541,2
+Profile_2,Searching -> Searching -> Monitoring_Time_Constraints,52,122,0.426229508196721,3
+Profile_2,Searching -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,48,122,0.39344262295082,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,46,122,0.377049180327869,3
+Profile_2,Searching -> Searching -> Searching,41,122,0.336065573770492,3
+Profile_2,Monitoring_Time_Constraints -> Searching -> Searching,34,122,0.278688524590164,3
+Profile_2,Searching -> Monitoring_Time_Constraints -> Searching,33,122,0.270491803278689,3
+Profile_2,Monitoring_Time_Constraints -> Searching -> Monitoring_Time_Constraints,32,122,0.262295081967213,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Searching,27,122,0.221311475409836,3
+Profile_2,Surveying_Task_Requirement -> Searching -> Searching,9,122,0.0737704918032787,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Searching,8,122,0.0655737704918033,3
+Profile_2,Monitoring_Text_Annotations -> Searching -> Searching,8,122,0.0655737704918033,3
+Profile_2,Searching -> Monitoring_Text_Annotations -> Searching,8,122,0.0655737704918033,3
+Profile_2,Searching -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,7,122,0.0573770491803279,3
+Profile_2,Searching -> Searching -> Monitoring_Text_Annotations,7,122,0.0573770491803279,3
+Profile_2,Searching -> Searching -> Surveying_Available_Resources,6,122,0.0491803278688525,3
+Profile_2,Monitoring_Time_Constraints -> Searching -> Monitoring_Text_Annotations,6,122,0.0491803278688525,3
+Profile_2,Searching -> Monitoring_Text_Annotations -> Monitoring_Time_Constraints,6,122,0.0491803278688525,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,6,122,0.0491803278688525,3
+Profile_2,Surveying_Task_Requirement -> Searching -> Monitoring_Time_Constraints,5,122,0.040983606557377,3
+Profile_2,Monitoring_Text_Annotations -> Searching -> Monitoring_Time_Constraints,5,122,0.040983606557377,3
+Profile_2,Surveying_Available_Resources -> Searching -> Searching,5,122,0.040983606557377,3
+Profile_2,Monitoring_Text_Annotations -> Searching -> Monitoring_Text_Annotations,5,122,0.040983606557377,3
+Profile_2,Searching -> Surveying_Available_Resources -> Searching,5,122,0.040983606557377,3
+Profile_2,Surveying_Available_Resources -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,4,122,0.0327868852459016,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Monitoring_Text_Annotations,4,122,0.0327868852459016,3
+Profile_2,Surveying_Available_Resources -> Searching -> Monitoring_Time_Constraints,4,122,0.0327868852459016,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Time_Constraints -> Searching,4,122,0.0327868852459016,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Surveying_Available_Resources,4,122,0.0327868852459016,3
+Profile_2,Surveying_Task_Requirement -> Searching -> Monitoring_Text_Annotations,3,122,0.0245901639344262,3
+Profile_2,Standards -> Searching -> Searching,3,122,0.0245901639344262,3
+Profile_2,Searching -> Monitoring_Time_Constraints -> Surveying_Available_Resources,3,122,0.0245901639344262,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,3,122,0.0245901639344262,3
+Profile_2,Surveying_Task_Requirement -> Monitoring_Text_Annotations -> Monitoring_Text_Annotations,3,122,0.0245901639344262,3
+Profile_2,Searching -> Surveying_Task_Requirement -> Searching,3,122,0.0245901639344262,3
+Profile_2,Monitoring_Time_Constraints -> Surveying_Available_Resources -> Monitoring_Time_Constraints,3,122,0.0245901639344262,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Standards,2,122,0.0163934426229508,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Time_Constraints -> Monitoring_Text_Annotations,2,122,0.0163934426229508,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Text_Annotations -> Searching,2,122,0.0163934426229508,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,2,122,0.0163934426229508,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Monitoring_Time_Constraints,2,122,0.0163934426229508,3
+Profile_2,Monitoring_Time_Constraints -> Surveying_Available_Resources -> Searching,2,122,0.0163934426229508,3
+Profile_2,Searching -> Standards -> Monitoring_Time_Constraints,2,122,0.0163934426229508,3
+Profile_2,Monitoring_Time_Constraints -> Standards -> Standards,1,122,0.00819672131147541,3
+Profile_2,Standards -> Standards -> Searching,1,122,0.00819672131147541,3
+Profile_2,Surveying_Task_Requirement -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Time_Constraints -> Surveying_Task_Requirement -> Searching,1,122,0.00819672131147541,3
+Profile_2,Surveying_Available_Resources -> Surveying_Available_Resources -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3
+Profile_2,Surveying_Available_Resources -> Monitoring_Time_Constraints -> Surveying_Available_Resources,1,122,0.00819672131147541,3
+Profile_2,Searching -> Standards -> Searching,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Time_Constraints -> Surveying_Available_Resources -> Surveying_Available_Resources,1,122,0.00819672131147541,3
+Profile_2,Surveying_Task_Requirement -> Monitoring_Text_Annotations -> Surveying_Available_Resources,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Text_Annotations -> Surveying_Available_Resources -> Searching,1,122,0.00819672131147541,3
+Profile_2,Surveying_Available_Resources -> Searching -> Monitoring_Text_Annotations,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Surveying_Available_Resources,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Text_Annotations -> Surveying_Available_Resources -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3
+Profile_2,Searching -> Monitoring_Time_Constraints -> Monitoring_Text_Annotations,1,122,0.00819672131147541,3
+Profile_2,Surveying_Task_Requirement -> Surveying_Task_Requirement -> Searching,1,122,0.00819672131147541,3
+Profile_2,Searching -> Surveying_Available_Resources -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3
+Profile_2,Standards -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3
+Profile_2,Searching -> Monitoring_Text_Annotations -> Surveying_Available_Resources,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Text_Annotations -> Surveying_Available_Resources -> Surveying_Available_Resources,1,122,0.00819672131147541,3
+Profile_2,Standards -> Monitoring_Time_Constraints -> Searching,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Time_Constraints -> Monitoring_Text_Annotations -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3
+Profile_2,Surveying_Available_Resources -> Monitoring_Time_Constraints -> Searching,1,122,0.00819672131147541,3
+Profile_2,Standards -> Searching -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Time_Constraints -> Searching -> Standards,1,122,0.00819672131147541,3
+Profile_2,Standards -> Searching -> Monitoring_Text_Annotations,1,122,0.00819672131147541,3
+Profile_2,Monitoring_Text_Annotations -> Monitoring_Text_Annotations -> Standards,1,122,0.00819672131147541,3
+Profile_2,Surveying_Task_Requirement -> Surveying_Task_Requirement -> Monitoring_Time_Constraints,1,122,0.00819672131147541,3

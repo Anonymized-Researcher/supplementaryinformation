@@ -1,0 +1,3 @@
+srl_profile,srl_process,mean_total_active_time_ms,sd_total_active_time_ms,mean_total_events,sd_total_events,n_students,included_in_clustering
+Profile_1,Writing_Related_Operations,473283.252609603,399184.338091731,13.9123173277662,7.2267977201672,479,FALSE
+Profile_2,Writing_Related_Operations,428430.909836066,347830.31355728,13.4098360655738,6.82454745069501,122,FALSE

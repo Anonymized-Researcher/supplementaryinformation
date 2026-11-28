@@ -1,0 +1,2 @@
+accuracy,balanced_accuracy,macro_f1,n_train,n_test
+0.878453038674033,0.803115615615616,0.809291187739464,420,181

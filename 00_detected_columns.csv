@@ -1,0 +1,13 @@
+role,detected_column
+USER_COL,user_id
+START_COL,process_starttime
+END_COL,process_endtime
+PERIOD_COL,period_milliseconds
+SESS_START,session_start
+SESS_END,session_end
+PROCESS_LABEL_COL,process_label
+PROCESS_LABEL2_COL,process_label2
+COUNTRY_COL,Country
+GENDER_COL,gender
+GRADE_COL,grade_level
+SCHOOL_COL,School

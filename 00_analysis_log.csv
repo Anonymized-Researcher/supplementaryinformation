@@ -1,0 +1,21 @@
+step,message
+load_data,Rows loaded: 53808; Columns loaded: 44
+process_mapping,Mapped SRL/process events retained: 29722
+process_mapping,Students with mapped events: 601
+window_features,Constructing 3-minute temporal windows.
+dominant_sequences,Creating dominant regulatory SRL process sequence for each learner.
+dtw,Computing regulatory-only multivariate DTW distance matrix.
+cluster_selection,Testing PAM cluster solutions on regulatory-only DTW distances.
+cluster_selection,Selected k = 2 using silhouette among solutions with min cluster size >= 18
+stability,Running bootstrap cluster stability with B = 100
+profile_centroids,Computing regulatory profile centroids and writing descriptors.
+sequence_motifs,Extracting profile-specific regulatory sequence motifs.
+transition_matrices,Computing profile-specific transition matrices.
+classification,Running supervised profile recoverability analysis.
+profile_descriptors,Computing profile-level demographic and scaffold descriptors.
+writing_effects,Computing writing-related between-profile differences and effect sizes.
+context_checks,Checking profile distributions by country and task language.
+scaffold_checks,Checking scaffold exposure by profile.
+aggregate_baseline,Running aggregate-only baseline analyses.
+sensitivity,Running regulatory-only sensitivity analyses for 2- and 5-minute windows.
+complete,All regulatory-only analyses completed successfully. Outcome prediction was intentionally excluded.

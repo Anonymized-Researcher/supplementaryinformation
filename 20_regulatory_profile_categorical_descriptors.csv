@@ -1,0 +1,60 @@
+variable,srl_profile,category,N,profile_total,proportion
+Country,Profile_1,UAE,110,479,0.22964509394572
+Country,Profile_2,UAE,27,122,0.221311475409836
+Country,Profile_2,Australia,16,122,0.131147540983607
+Country,Profile_1,Australia,69,479,0.144050104384134
+Country,Profile_1,India,64,479,0.133611691022965
+Country,Profile_2,India,28,122,0.229508196721311
+Country,Profile_1,China,181,479,0.377870563674322
+Country,Profile_2,China,30,122,0.245901639344262
+Country,Profile_1,Brazil,55,479,0.11482254697286
+Country,Profile_2,Brazil,21,122,0.172131147540984
+gender,Profile_1,Female,241,479,0.503131524008351
+gender,Profile_1,Male,217,479,0.453027139874739
+gender,Profile_2,Male,58,122,0.475409836065574
+gender,Profile_2,Female,61,122,0.5
+gender,Profile_1,My gender identity isn't listed.Â ,2,479,0.00417536534446764
+gender,Profile_1,Non-binary/gender diverse,1,479,0.00208768267223382
+gender,Profile_1,Other,15,479,0.0313152400835073
+gender,Profile_2,Other,3,122,0.0245901639344262
+gender,Profile_1,prefer not to sayÂ ,3,479,0.00626304801670146
+grade_level,Profile_1,Year 9,112,479,0.233820459290188
+grade_level,Profile_1,Year 8,189,479,0.394572025052192
+grade_level,Profile_2,Year 9,32,122,0.262295081967213
+grade_level,Profile_2,Year 8,52,122,0.426229508196721
+grade_level,Profile_2,Year 7,37,122,0.30327868852459
+grade_level,Profile_1,Year 7,162,479,0.338204592901879
+grade_level,Profile_1,Year 10,16,479,0.0334029227557411
+grade_level,Profile_2,Year 10,1,122,0.00819672131147541
+School,Profile_1,Cambridge,18,479,0.0375782881002088
+School,Profile_2,Cambridge,4,122,0.0327868852459016
+School,Profile_2,StJohns,10,122,0.0819672131147541
+School,Profile_1,StJohns,24,479,0.0501043841336117
+School,Profile_1,Emmaus,30,479,0.0626304801670146
+School,Profile_2,Emmaus,5,122,0.040983606557377
+School,Profile_1,St Mary,23,479,0.0480167014613779
+School,Profile_2,St Mary,9,122,0.0737704918032787
+School,Profile_2,IITB,9,122,0.0737704918032787
+School,Profile_1,IITB,15,479,0.0313152400835073
+School,Profile_1,Mazenod,15,479,0.0313152400835073
+School,Profile_2,Mazenod,1,122,0.00819672131147541
+School,Profile_1,ChangLe,80,479,0.167014613778706
+School,Profile_2,ChangLe,13,122,0.10655737704918
+School,Profile_1,QingHe,101,479,0.210855949895616
+School,Profile_2,QingHe,17,122,0.139344262295082
+School,Profile_1,CEPI de AplicaÃ§Ã£o,55,479,0.11482254697286
+School,Profile_1,Shikha,26,479,0.0542797494780793
+School,Profile_2,Shikha,10,122,0.0819672131147541
+School,Profile_2,CEPI de AplicaÃ§Ã£o,21,122,0.172131147540984
+School,Profile_2,Victorian,13,122,0.10655737704918
+School,Profile_1,Victorian,24,479,0.0501043841336117
+School,Profile_1,Shola,38,479,0.0793319415448852
+School,Profile_2,Shola,2,122,0.0163934426229508
+School,Profile_2,Millennium,8,122,0.0655737704918033
+School,Profile_1,Millennium,30,479,0.0626304801670146
+Group,Profile_1,A,156,479,0.325678496868476
+Group,Profile_1,B,166,479,0.346555323590814
+Group,Profile_2,B,39,122,0.319672131147541
+Group,Profile_1,C,157,479,0.32776617954071
+Group,Profile_2,A,51,122,0.418032786885246
+Group,Profile_2,C,32,122,0.262295081967213

@@ -1,0 +1,602 @@
+user_id_clean,srl_profile,Country,gender,grade_level,School,Group,ISDIMUgrade,Posttaskscore,learned,previous_participation,scaffold_1_received,scaffold_2_received,scaffold_3_received,Pretaskscore,Totalscore,country_clean,country_lower,task_language
+1000,Profile_1,UAE,Female,Year 9,Cambridge,A,,6,1,,0,0,0,5,10,UAE,uae,English
+1003,Profile_1,UAE,Female,Year 9,Cambridge,A,,,,,0,0,0,4,10,UAE,uae,English
+1006,Profile_1,UAE,Male,Year 9,Cambridge,A,71.5686274509803,6,-2,,0,0,0,12,11,UAE,uae,English
+1017,Profile_1,UAE,Male,Year 8,Cambridge,A,52.9411764705882,6,-2,,0,0,0,8,9,UAE,uae,English
+1025,Profile_1,UAE,Male,Year 9,Cambridge,A,76.4705882352941,14,4,,0,0,0,10,14,UAE,uae,English
+1037,Profile_1,UAE,Male,Year 9,Cambridge,B,64.7058823529411,12,-2,,1,1,0,14,11,UAE,uae,English
+1038,Profile_2,UAE,Male,Year 9,Cambridge,B,68.6274509803921,13,2,,1,0,0,11,9,UAE,uae,English
+1044,Profile_1,UAE,Female,Year 9,Cambridge,B,68.6274509803921,9,1,,1,0,0,8,7,UAE,uae,English
+1046,Profile_1,UAE,Female,Year 8,Cambridge,B,72.5490196078431,5,-3,,1,1,0,8,7,UAE,uae,English
+1047,Profile_1,UAE,Female,Year 9,Cambridge,B,75.4901960784313,12,4,,1,0,0,8,11,UAE,uae,English
+1056,Profile_1,UAE,Female,Year 9,Cambridge,B,66.6666666666666,9,0,,1,0,0,9,12,UAE,uae,English
+1058,Profile_1,UAE,Female,Year 9,Cambridge,B,66.6666666666666,14,5,,1,0,0,9,11,UAE,uae,English
+1078,Profile_1,UAE,Female,Year 9,Cambridge,C,66.6666666666666,9,3,,1,1,0,6,12,UAE,uae,English
+1079,Profile_1,UAE,Female,Year 9,Cambridge,C,70.5882352941176,12,0,,1,0,0,12,14,UAE,uae,English
+1080,Profile_1,UAE,Female,Year 9,Cambridge,C,67.6470588235294,11,7,,1,1,0,4,10,UAE,uae,English
+1081,Profile_1,UAE,Female,Year 9,Cambridge,C,50,4,1,,1,0,0,3,10,UAE,uae,English
+1090,Profile_1,UAE,Female,Year 9,Cambridge,C,57.8431372549019,10,0,,1,1,1,10,9,UAE,uae,English
+1695,Profile_2,Australia,Female,Year 9,StJohns,A,68.6274509803921,12,3,,0,0,0,9,13,Australia,australia,English
+1696,Profile_2,Australia,Female,Year 9,StJohns,B,67.6470588235294,12,3,,1,0,1,9,12,Australia,australia,English
+1697,Profile_2,Australia,Female,Year 9,StJohns,A,54.9019607843137,9,1,,0,0,0,8,10,Australia,australia,English
+1699,Profile_2,Australia,Female,Year 8,StJohns,C,66.6666666666666,9,0,,1,1,0,9,11,Australia,australia,English
+1700,Profile_2,Australia,Male,Year 8,StJohns,C,74.5098039215686,15,4,,0,1,0,11,12,Australia,australia,English
+1701,Profile_1,Australia,Male,Year 8,StJohns,A,65.6862745098039,10,-2,,0,0,0,12,8,Australia,australia,English
+1702,Profile_2,Australia,Male,Year 7,StJohns,A,42.156862745098,5,0,,0,0,0,5,9,Australia,australia,English
+1703,Profile_1,Australia,Male,Year 7,StJohns,C,78.4313725490196,11,0,,1,1,0,11,13,Australia,australia,English
+1704,Profile_1,Australia,Male,Year 7,StJohns,C,73.5294117647058,7,-5,,0,0,0,12,7,Australia,australia,English
+1705,Profile_1,Australia,Female,Year 7,StJohns,B,83.3333333333333,7,-3,,0,0,0,10,9,Australia,australia,English
+1707,Profile_1,Australia,Female,Year 7,StJohns,C,57.8431372549019,10,2,,1,0,0,8,12,Australia,australia,English
+1708,Profile_1,Australia,Male,Year 9,StJohns,C,67.6470588235294,15,0,,0,0,0,15,18,Australia,australia,English
+1709,Profile_1,Australia,Male,Year 9,StJohns,A,36.2745098039215,13,6,,0,0,0,7,14,Australia,australia,English
+1710,Profile_2,Australia,Male,Year 9,StJohns,B,68.6274509803921,11,4,,0,0,0,7,12,Australia,australia,English
+1711,Profile_1,Australia,Male,Year 7,StJohns,C,50.9803921568627,2,-3,,0,1,1,5,5,Australia,australia,English
+1712,Profile_1,Australia,Female,Year 7,StJohns,C,59.8039215686274,8,-2,,1,0,1,10,8,Australia,australia,English
+1713,Profile_2,Australia,Female,Year 7,StJohns,A,67.6470588235294,6,1,,0,0,0,5,9,Australia,australia,English
+1714,Profile_1,Australia,Female,Year 7,StJohns,A,,5,-3,,0,0,0,8,8,Australia,australia,English
+1715,Profile_1,Australia,Female,Year 7,StJohns,C,59.8039215686274,3,-3,,1,0,0,6,9,Australia,australia,English
+1716,Profile_1,Australia,Female,Year 7,StJohns,A,48.0392156862745,6,3,,0,0,0,3,7,Australia,australia,English
+1717,Profile_2,Australia,Male,Year 7,StJohns,A,68.6274509803921,3,-1,,0,0,0,4,6,Australia,australia,English
+1718,Profile_1,Australia,Male,Year 7,StJohns,B,65.6862745098039,2,0,,0,1,0,2,9,Australia,australia,English
+1719,Profile_1,Australia,Male,Year 7,StJohns,A,61.7647058823529,8,-1,,0,0,0,9,9,Australia,australia,English
+1720,Profile_1,Australia,Male,Year 8,StJohns,C,62.7450980392156,8,3,,0,1,0,5,6,Australia,australia,English
+1721,Profile_1,Australia,Male,Year 8,StJohns,C,66.6666666666666,12,7,,0,1,0,5,6,Australia,australia,English
+1722,Profile_1,Australia,Male,Year 8,StJohns,A,67.6470588235294,14,3,,0,0,0,11,10,Australia,australia,English
+1723,Profile_1,Australia,My gender identity isn't listed.Â ,Year 8,StJohns,B,48.0392156862745,7,-2,,0,1,0,9,9,Australia,australia,English
+1724,Profile_1,Australia,Male,Year 8,StJohns,B,66.6666666666666,7,3,,0,0,0,4,9,Australia,australia,English
+1727,Profile_1,Australia,Male,Year 8,StJohns,C,59.8039215686274,13,2,,0,1,0,11,14,Australia,australia,English
+1728,Profile_1,Australia,Non-binary/gender diverse,Year 7,StJohns,B,50,6,2,,0,1,0,4,8,Australia,australia,English
+1729,Profile_1,Australia,Female,Year 9,StJohns,B,67.6470588235294,8,0,,0,1,0,8,8,Australia,australia,English
+1730,Profile_1,Australia,Male,Year 9,StJohns,B,61.7647058823529,4,-6,,0,1,1,10,10,Australia,australia,English
+1735,Profile_2,Australia,Male,Year 9,StJohns,B,60.7843137254901,4,1,,1,1,0,3,16,Australia,australia,English
+1741,Profile_1,Australia,Male,Year 9,StJohns,B,,4,-1,,1,0,1,5,8,Australia,australia,English
+2070,Profile_1,Australia,Male,Year 8,Emmaus,A,49.0196078431372,6,-2,,0,0,0,8,11,Australia,australia,English
+2071,Profile_1,Australia,Female,Year 8,Emmaus,A,50,11,4,,0,0,0,7,9,Australia,australia,English
+2072,Profile_1,Australia,Male,Year 8,Emmaus,A,49.0196078431372,12,2,,0,0,0,10,15,Australia,australia,English
+2073,Profile_1,Australia,Male,Year 8,Emmaus,A,55.8823529411764,10,4,,0,0,0,6,5,Australia,australia,English
+2074,Profile_1,Australia,My gender identity isn't listed.Â ,Year 8,Emmaus,A,51.9607843137255,1,-3,,0,0,0,4,8,Australia,australia,English
+2075,Profile_1,Australia,Male,Year 8,Emmaus,A,,9,-2,,0,0,0,11,9,Australia,australia,English
+2076,Profile_2,Australia,Female,Year 8,Emmaus,A,50,11,6,,0,0,0,5,10,Australia,australia,English
+2077,Profile_1,Australia,Female,Year 8,Emmaus,A,50,4,-2,,0,0,0,6,5,Australia,australia,English
+2078,Profile_1,Australia,Female,Year 8,Emmaus,A,47.0588235294117,4,-7,,0,0,0,11,8,Australia,australia,English
+2079,Profile_1,Australia,Female,Year 8,Emmaus,A,60.7843137254901,5,-1,,0,0,0,6,13,Australia,australia,English
+2080,Profile_2,Australia,Female,Year 8,Emmaus,A,73.5294117647058,3,-2,,0,0,0,5,10,Australia,australia,English
+2081,Profile_1,Australia,Female,Year 8,Emmaus,A,54.9019607843137,7,3,,0,0,0,4,6,Australia,australia,English
+2115,Profile_1,Australia,Male,Year 8,Emmaus,B,50.9803921568627,5,0,,1,1,0,5,10,Australia,australia,English
+2116,Profile_1,Australia,Male,Year 8,Emmaus,B,48.0392156862745,6,1,,1,1,0,5,2,Australia,australia,English
+2117,Profile_1,Australia,Male,Year 8,Emmaus,B,57.8431372549019,8,4,,1,0,0,4,5,Australia,australia,English
+2118,Profile_1,Australia,Male,Year 8,Emmaus,B,50.9803921568627,7,1,,0,0,0,6,6,Australia,australia,English
+2119,Profile_1,Australia,Male,Year 8,Emmaus,B,52.9411764705882,5,-3,,1,1,0,8,5,Australia,australia,English
+2120,Profile_2,Australia,Male,Year 8,Emmaus,B,77.4509803921568,2,-2,,1,1,1,4,9,Australia,australia,English
+2121,Profile_1,Australia,Female,Year 8,Emmaus,B,71.5686274509803,9,2,,1,0,1,7,8,Australia,australia,English
+2122,Profile_1,Australia,Female,Year 8,Emmaus,B,53.9215686274509,3,-5,,1,1,0,8,5,Australia,australia,English
+2123,Profile_1,Australia,Female,Year 8,Emmaus,B,51.9607843137255,,,,1,1,1,4,4,Australia,australia,English
+2124,Profile_1,Australia,Male,Year 8,Emmaus,B,61.7647058823529,9,3,,1,1,1,4,1,Australia,australia,English
+2126,Profile_2,Australia,Female,Year 8,Emmaus,B,61.7647058823529,9,3,,1,0,1,6,7,Australia,australia,English
+2170,Profile_2,Australia,Male,Year 8,Emmaus,C,56.8627450980392,6,1,,0,1,0,5,7,Australia,australia,English
+2171,Profile_1,Australia,Male,Year 8,Emmaus,C,50.9803921568627,6,1,,1,0,0,5,9,Australia,australia,English
+2172,Profile_1,Australia,Male,Year 8,Emmaus,C,70.5882352941176,8,3,,0,1,0,11,9,Australia,australia,English
+2173,Profile_1,Australia,Female,Year 8,Emmaus,C,54.9019607843137,8,3,,1,0,0,5,8,Australia,australia,English
+2174,Profile_1,Australia,Female,Year 8,Emmaus,C,65.6862745098039,8,1,,0,0,0,7,12,Australia,australia,English
+2175,Profile_1,Australia,Female,Year 8,Emmaus,C,67.6470588235294,5,1,,1,0,0,4,7,Australia,australia,English
+2176,Profile_1,Australia,Female,Year 8,Emmaus,C,40.1960784313725,10,3,,0,0,0,7,13,Australia,australia,English
+2177,Profile_1,Australia,Female,Year 8,Emmaus,C,49.0196078431372,3,2,,0,1,1,1,6,Australia,australia,English
+2178,Profile_1,Australia,Male,Year 8,Emmaus,C,49.0196078431372,11,5,,1,0,1,6,4,Australia,australia,English
+2180,Profile_1,Australia,Female,Year 8,Emmaus,C,67.6470588235294,11,3,,1,1,0,8,7,Australia,australia,English
+2181,Profile_1,Australia,Male,Year 8,Emmaus,C,37.2549019607843,8,0,,1,0,0,8,12,Australia,australia,English
+2182,Profile_1,Australia,Male,Year 8,Emmaus,C,44.1176470588235,9,4,,0,0,0,5,8,Australia,australia,English
+2525,Profile_1,India,Male,Year 9,St Mary,A,55.8823529411764,6,0,,0,0,0,6,7,India,india,English
+2526,Profile_1,India,Male,Year 9,St Mary,A,,10,3,,0,0,0,7,13,India,india,English
+2527,Profile_1,India,Male,Year 8,St Mary,A,,3,-1,,0,0,0,4,10,India,india,English
+2528,Profile_2,India,Female,Year 9,St Mary,A,54.9019607843137,6,0,,0,0,0,6,6,India,india,English
+2529,Profile_1,India,Female,Year 9,St Mary,A,54.9019607843137,10,2,,0,0,0,8,8,India,india,English
+2530,Profile_1,India,Female,Year 9,St Mary,A,46.078431372549,7,-1,,0,0,0,8,11,India,india,English
+2531,Profile_2,India,Male,Year 9,St Mary,A,44.1176470588235,5,-3,,0,0,0,8,3,India,india,English
+2532,Profile_2,India,Female,Year 9,St Mary,A,61.7647058823529,7,-1,,0,0,0,8,13,India,india,English
+2533,Profile_1,India,Male,Year 9,St Mary,A,48.0392156862745,3,-4,,0,0,0,7,9,India,india,English
+2534,Profile_1,India,Male,Year 7,St Mary,A,31.3725490196078,3,-4,,0,0,0,7,11,India,india,English
+2536,Profile_2,India,Male,Year 9,St Mary,A,46.078431372549,8,1,,0,0,0,7,14,India,india,English
+2555,Profile_1,India,Male,Year 9,St Mary,B,38.235294117647,2,-2,,1,1,1,5,6,India,india,English
+2556,Profile_1,India,Male,Year 9,St Mary,B,38.235294117647,2,-2,,1,0,1,4,6,India,india,English
+2557,Profile_1,India,Female,Year 9,St Mary,B,,10,7,,1,0,1,3,1,India,india,English
+2558,Profile_1,India,Female,Year 9,St Mary,B,39.2156862745098,5,1,,1,1,1,4,7,India,india,English
+2559,Profile_2,India,Male,Year 9,St Mary,B,39.2156862745098,12,6,,1,0,0,6,10,India,india,English
+2561,Profile_1,India,Male,Year 9,St Mary,B,41.1764705882352,1,-5,,0,1,1,6,3,India,india,English
+2562,Profile_1,India,Male,Year 9,St Mary,B,62.7450980392156,5,0,,1,0,1,5,10,India,india,English
+2563,Profile_2,India,Female,Year 9,St Mary,B,28.4313725490196,7,-2,,1,0,0,9,12,India,india,English
+2564,Profile_1,India,Male,Year 9,St Mary,B,28.4313725490196,6,0,,1,1,1,6,16,India,india,English
+2565,Profile_2,India,Male,Year 9,St Mary,B,49.0196078431372,4,-1,,1,1,1,5,4,India,india,English
+2585,Profile_1,India,Male,Year 9,St Mary,C,46.078431372549,11,3,,1,0,0,5,10,India,india,English
+2586,Profile_2,India,Male,Year 9,St Mary,C,46.078431372549,11,3,,1,1,1,8,9,India,india,English
+2587,Profile_1,India,Female,Year 9,St Mary,C,63.7254901960784,8,2,,1,1,0,6,13,India,india,English
+2590,Profile_2,India,Male,Year 9,St Mary,C,66.6666666666666,2,-4,,1,1,1,10,7,India,india,English
+2591,Profile_1,India,Male,Year 9,St Mary,C,57.8431372549019,6,-4,,1,0,1,10,8,India,india,English
+2592,Profile_1,India,Male,Year 9,St Mary,C,63.7254901960784,,,,1,0,0,,12,India,india,English
+2593,Profile_1,India,Male,Year 9,St Mary,C,63.7254901960784,11,1,,1,0,0,10,8,India,india,English
+2594,Profile_1,India,Female,Year 9,St Mary,C,53.9215686274509,11,1,,1,0,1,10,10,India,india,English
+2595,Profile_1,India,Male,Year 9,St Mary,C,55.8823529411764,10,4,,1,0,1,6,12,India,india,English
+2596,Profile_1,India,Female,Year 9,St Mary,C,67.6470588235294,6,0,,0,1,0,7,10,India,india,English
+2597,Profile_1,India,Female,Year 9,St Mary,C,66.6666666666666,6,0,,1,0,0,6,8,India,india,English
+2615,Profile_2,India,Male,Year 8,IITB,A,53.9215686274509,6,2,,0,0,0,4,11,India,india,English
+2616,Profile_2,India,Female,Year 8,IITB,A,50,4,-2,,0,0,0,6,9,India,india,English
+2617,Profile_2,India,Female,Year 8,IITB,A,45.0980392156862,1,-3,,0,0,0,4,6,India,india,English
+2618,Profile_1,India,Male,Year 8,IITB,A,69.6078431372549,2,-2,,0,0,0,4,6,India,india,English
+2619,Profile_2,India,Male,Year 8,IITB,A,46.078431372549,2,-3,,0,0,0,5,8,India,india,English
+2620,Profile_1,India,Male,Year 9,IITB,A,52.9411764705882,9,2,,0,0,0,7,10,India,india,English
+2621,Profile_2,India,Male,Year 9,IITB,A,68.6274509803921,7,-1,,0,0,0,8,10,India,india,English
+2622,Profile_1,India,Female,Year 9,IITB,A,61.7647058823529,7,0,,0,0,0,7,5,India,india,English
+2645,Profile_1,India,Male,Year 8,IITB,B,58.8235294117647,7,1,,1,0,0,6,15,India,india,English
+2646,Profile_2,India,Female,Year 8,IITB,B,47.0588235294117,5,-3,,1,0,1,8,7,India,india,English
+2647,Profile_1,India,Male,Year 8,IITB,B,58.8235294117647,2,-3,,1,1,1,5,1,India,india,English
+2648,Profile_2,India,Male,Year 8,IITB,B,58.8235294117647,6,-2,,1,1,0,8,14,India,india,English
+2649,Profile_1,India,Male,Year 9,IITB,B,41.1764705882352,6,0,,1,1,1,6,7,India,india,English
+2650,Profile_1,India,Male,Year 9,IITB,B,58.8235294117647,4,-1,,1,1,1,5,8,India,india,English
+2651,Profile_2,India,Female,Year 9,IITB,B,65.6862745098039,4,-2,,1,0,1,6,8,India,india,English
+2652,Profile_1,India,Female,Year 9,IITB,B,63.7254901960784,4,-1,,1,0,0,5,12,India,india,English
+2675,Profile_1,India,Female,Year 8,IITB,C,48.0392156862745,3,0,,1,1,1,5,6,India,india,English
+2676,Profile_1,India,Female,Year 8,IITB,C,64.7058823529411,3,0,,1,0,0,3,11,India,india,English
+2677,Profile_2,India,Male,Year 8,IITB,C,48.0392156862745,2,-1,,1,1,1,3,3,India,india,English
+2678,Profile_1,India,Male,Year 8,IITB,C,47.0588235294117,9,2,,1,0,0,7,13,India,india,English
+2679,Profile_1,India,Male,Year 9,IITB,C,44.1176470588235,7,-1,,1,0,0,8,8,India,india,English
+2680,Profile_1,India,Male,Year 9,IITB,C,42.156862745098,11,2,,1,1,0,9,12,India,india,English
+2681,Profile_1,India,Female,Year 9,IITB,C,60.7843137254901,4,-4,,1,1,1,8,12,India,india,English
+2682,Profile_1,India,Female,Year 9,IITB,C,57.8431372549019,7,-2,,1,0,1,9,16,India,india,English
+2707,Profile_1,Australia,Male,Year 10,Mazenod,A,69.6078431372549,13,5,,0,0,0,8,13,Australia,australia,English
+2710,Profile_1,Australia,Male,Year 10,Mazenod,A,73.5294117647058,10,1,,0,0,0,9,13,Australia,australia,English
+2711,Profile_2,Australia,Male,Year 10,Mazenod,A,56.8627450980392,10,-1,,0,0,0,11,11,Australia,australia,English
+2712,Profile_1,Australia,Male,Year 10,Mazenod,A,45.0980392156862,11,0,,0,0,0,11,8,Australia,australia,English
+2724,Profile_1,Australia,Male,Year 10,Mazenod,B,44.1176470588235,4,-1,,1,0,0,5,9,Australia,australia,English
+2725,Profile_1,Australia,Male,Year 10,Mazenod,B,75.4901960784313,13,2,,0,0,0,11,13,Australia,australia,English
+2726,Profile_1,Australia,Male,Year 10,Mazenod,B,62.7450980392156,11,0,,1,1,0,11,8,Australia,australia,English
+2727,Profile_1,Australia,Male,Year 10,Mazenod,B,68.6274509803921,14,3,,0,0,0,11,11,Australia,australia,English
+2728,Profile_1,Australia,Male,Year 10,Mazenod,B,74.5098039215686,13,4,,0,0,1,9,11,Australia,australia,English
+2729,Profile_1,Australia,Male,Year 10,Mazenod,B,74.5098039215686,12,2,,0,0,0,10,7,Australia,australia,English
+2739,Profile_1,Australia,Male,Year 10,Mazenod,C,62.7450980392156,13,3,,0,1,0,10,13,Australia,australia,English
+2740,Profile_1,Australia,Male,Year 10,Mazenod,C,56.8627450980392,7,0,,1,0,1,7,11,Australia,australia,English
+2741,Profile_1,Australia,Male,Year 10,Mazenod,C,68.6274509803921,9,3,,1,0,0,6,11,Australia,australia,English
+2742,Profile_1,Australia,Male,Year 10,Mazenod,C,57.8431372549019,4,-2,,1,0,1,6,11,Australia,australia,English
+2743,Profile_1,Australia,Male,Year 10,Mazenod,C,52.9411764705882,8,4,,0,0,0,4,11,Australia,australia,English
+2744,Profile_1,Australia,Male,Year 10,Mazenod,C,69.6078431372549,15,3,,0,1,0,12,14,Australia,australia,English
+3511,Profile_1,China,Male,Year 7,ChangLe,A,50,10,2,,0,0,0,8,6,China,china,Simplified Chinese
+3512,Profile_1,China,Male,Year 7,ChangLe,A,49.0196078431372,7,0,,0,0,0,7,4,China,china,Simplified Chinese
+3513,Profile_2,China,Female,Year 7,ChangLe,A,66.6666666666666,8,-1,,0,0,0,9,4,China,china,Simplified Chinese
+3514,Profile_1,China,Male,Year 7,ChangLe,A,45.0980392156862,9,3,,0,0,0,6,7,China,china,Simplified Chinese
+3515,Profile_1,China,Male,Year 7,ChangLe,A,62.7450980392156,9,1,,0,0,0,8,8,China,china,Simplified Chinese
+3516,Profile_1,China,Male,Year 7,ChangLe,A,58.8235294117647,7,0,,0,0,0,7,1,China,china,Simplified Chinese
+3517,Profile_1,China,Male,Year 7,ChangLe,A,50.9803921568627,5,0,,0,0,0,5,5,China,china,Simplified Chinese
+3518,Profile_1,China,Male,Year 7,ChangLe,A,65.6862745098039,6,3,,0,0,0,3,2,China,china,Simplified Chinese
+3519,Profile_1,China,Female,Year 7,ChangLe,A,50,4,-4,,0,0,0,8,5,China,china,Simplified Chinese
+3520,Profile_2,China,Male,Year 7,ChangLe,A,59.8039215686274,5,-3,,0,0,0,8,7,China,china,Simplified Chinese
+3521,Profile_1,China,Male,Year 7,ChangLe,A,41.1764705882352,11,1,,0,0,0,10,7,China,china,Simplified Chinese
+3522,Profile_1,China,Male,Year 7,ChangLe,A,50.9803921568627,7,0,,0,0,0,7,4,China,china,Simplified Chinese
+3524,Profile_1,China,Female,Year 7,ChangLe,A,59.8039215686274,8,0,,0,0,0,8,6,China,china,Simplified Chinese
+3525,Profile_1,China,Male,Year 7,ChangLe,A,60.7843137254901,9,3,,0,0,0,6,7,China,china,Simplified Chinese
+3526,Profile_2,China,Male,Year 7,ChangLe,A,58.8235294117647,13,0,,0,0,0,13,8,China,china,Simplified Chinese
+3527,Profile_1,China,Male,Year 7,ChangLe,A,62.7450980392156,4,-2,,0,0,0,6,10,China,china,Simplified Chinese
+3529,Profile_1,China,Male,Year 7,ChangLe,A,64.7058823529411,14,2,,0,0,0,12,9,China,china,Simplified Chinese
+3530,Profile_1,China,Male,Year 7,ChangLe,A,55.8823529411764,7,-1,,0,0,0,8,5,China,china,Simplified Chinese
+3531,Profile_2,China,Male,Year 7,ChangLe,A,60.7843137254901,6,0,,0,0,0,6,7,China,china,Simplified Chinese
+3532,Profile_1,China,Male,Year 7,ChangLe,A,51.9607843137255,6,-2,,0,0,0,8,10,China,china,Simplified Chinese
+3533,Profile_2,China,Female,Year 7,ChangLe,A,59.8039215686274,9,3,,0,0,0,6,8,China,china,Simplified Chinese
+3534,Profile_1,China,Male,Year 7,ChangLe,A,40.1960784313725,10,-2,,0,0,0,12,6,China,china,Simplified Chinese
+3535,Profile_2,China,Female,Year 7,ChangLe,A,52.9411764705882,9,4,,0,0,0,5,10,China,china,Simplified Chinese
+3536,Profile_1,China,Female,Year 7,ChangLe,A,51.9607843137255,9,-3,,0,0,0,12,3,China,china,Simplified Chinese
+3537,Profile_1,China,Male,Year 7,ChangLe,A,55.8823529411764,12,0,,0,0,0,12,1,China,china,Simplified Chinese
+3538,Profile_1,China,Female,Year 7,ChangLe,A,57.8431372549019,8,0,,0,0,0,8,8,China,china,Simplified Chinese
+3539,Profile_1,China,Male,Year 7,ChangLe,A,43.1372549019607,5,-2,,0,0,0,7,2,China,china,Simplified Chinese
+3540,Profile_1,China,Female,Year 7,ChangLe,A,59.8039215686274,8,2,,0,0,0,6,9,China,china,Simplified Chinese
+3541,Profile_1,China,Male,Year 7,ChangLe,A,62.7450980392156,11,2,,0,0,0,9,10,China,china,Simplified Chinese
+3542,Profile_1,China,Female,Year 7,ChangLe,A,66.6666666666666,13,5,,0,0,0,8,5,China,china,Simplified Chinese
+3543,Profile_1,China,Female,Year 7,ChangLe,A,60.7843137254901,7,-2,,0,0,0,9,5,China,china,Simplified Chinese
+3544,Profile_2,China,Male,Year 7,ChangLe,A,61.7647058823529,15,1,,0,0,0,14,12,China,china,Simplified Chinese
+3558,Profile_1,China,Male,Year 7,ChangLe,A,55.8823529411764,8,0,,0,0,0,8,5,China,china,Simplified Chinese
+3561,Profile_1,China,Male,Year 7,ChangLe,B,49.0196078431372,10,1,,1,0,1,9,1,China,china,Simplified Chinese
+3562,Profile_1,China,Female,Year 7,ChangLe,B,50,10,1,,1,0,1,9,10,China,china,Simplified Chinese
+3563,Profile_1,China,Male,Year 7,ChangLe,B,70.5882352941176,6,0,,1,0,1,6,7,China,china,Simplified Chinese
+3564,Profile_1,China,Male,Year 7,ChangLe,B,43.1372549019607,7,-1,,1,1,1,8,6,China,china,Simplified Chinese
+3566,Profile_1,China,Male,Year 7,ChangLe,B,65.6862745098039,11,1,,1,0,1,10,10,China,china,Simplified Chinese
+3567,Profile_1,China,Female,Year 7,ChangLe,B,57.8431372549019,10,1,,1,0,1,9,7,China,china,Simplified Chinese
+3568,Profile_1,China,Female,Year 7,ChangLe,B,54.9019607843137,9,1,,1,0,1,8,8,China,china,Simplified Chinese
+3570,Profile_1,China,Male,Year 7,ChangLe,B,59.8039215686274,7,-3,,0,1,1,10,3,China,china,Simplified Chinese
+3571,Profile_1,China,Female,Year 7,ChangLe,B,47.0588235294117,9,4,,1,0,1,5,8,China,china,Simplified Chinese
+3572,Profile_1,China,Female,Year 7,ChangLe,B,51.9607843137255,12,3,,0,0,0,9,13,China,china,Simplified Chinese
+3573,Profile_1,China,Female,Year 7,ChangLe,B,53.9215686274509,10,2,,1,0,1,8,7,China,china,Simplified Chinese
+3574,Profile_1,China,Female,Year 7,ChangLe,B,63.7254901960784,12,3,,1,0,1,9,12,China,china,Simplified Chinese
+3575,Profile_1,China,Male,Year 7,ChangLe,B,54.9019607843137,10,1,,1,0,1,9,7,China,china,Simplified Chinese
+3589,Profile_1,China,Male,Year 7,ChangLe,B,60.7843137254901,9,5,,1,0,0,4,10,China,china,Simplified Chinese
+3590,Profile_1,China,Female,Year 7,ChangLe,B,65.6862745098039,8,1,,0,0,0,7,9,China,china,Simplified Chinese
+3591,Profile_1,China,Female,Year 7,ChangLe,B,68.6274509803921,11,3,,1,1,1,8,8,China,china,Simplified Chinese
+3592,Profile_1,China,Female,Year 7,ChangLe,B,79.4117647058823,14,4,,1,0,0,10,14,China,china,Simplified Chinese
+3593,Profile_1,China,Male,Year 7,ChangLe,B,58.8235294117647,11,2,,0,0,1,9,8,China,china,Simplified Chinese
+3594,Profile_1,China,Male,Year 7,ChangLe,B,51.9607843137255,9,2,,0,1,1,7,4,China,china,Simplified Chinese
+3595,Profile_1,China,Female,Year 7,ChangLe,B,56.8627450980392,13,5,,1,0,1,8,8,China,china,Simplified Chinese
+3596,Profile_1,China,Female,Year 7,ChangLe,B,57.8431372549019,8,-1,,1,0,1,9,11,China,china,Simplified Chinese
+3597,Profile_2,China,Female,Year 7,ChangLe,B,60.7843137254901,8,-1,,1,0,0,9,10,China,china,Simplified Chinese
+3598,Profile_1,China,Female,Year 7,ChangLe,B,62.7450980392156,10,0,,1,0,1,10,7,China,china,Simplified Chinese
+3599,Profile_1,China,Female,Year 7,ChangLe,B,63.7254901960784,8,2,,1,1,1,6,8,China,china,Simplified Chinese
+3600,Profile_1,China,Female,Year 7,ChangLe,B,69.6078431372549,8,1,,1,0,0,7,10,China,china,Simplified Chinese
+3601,Profile_1,China,Female,Year 7,ChangLe,B,51.9607843137255,9,0,,0,1,1,9,5,China,china,Simplified Chinese
+3604,Profile_1,China,Female,Year 7,ChangLe,B,54.9019607843137,10,-1,,1,0,1,11,11,China,china,Simplified Chinese
+3605,Profile_1,China,Male,Year 7,ChangLe,B,71.5686274509803,14,4,,1,1,1,10,9,China,china,Simplified Chinese
+3606,Profile_1,China,Male,Year 7,ChangLe,B,53.9215686274509,11,6,,1,1,1,5,2,China,china,Simplified Chinese
+3625,Profile_1,China,Male,Year 7,ChangLe,C,69.6078431372549,9,3,,1,0,1,6,9,China,china,Simplified Chinese
+3626,Profile_1,China,Female,Year 7,ChangLe,C,63.7254901960784,7,1,,1,0,0,6,5,China,china,Simplified Chinese
+3627,Profile_1,China,Male,Year 7,ChangLe,C,53.9215686274509,8,2,,1,1,1,6,2,China,china,Simplified Chinese
+3628,Profile_1,China,Female,Year 7,ChangLe,C,65.6862745098039,10,-1,,1,0,1,11,6,China,china,Simplified Chinese
+3629,Profile_1,China,Male,Year 7,ChangLe,C,57.8431372549019,6,-2,,0,0,1,8,11,China,china,Simplified Chinese
+3630,Profile_1,China,Female,Year 7,ChangLe,C,61.7647058823529,8,0,,1,1,1,8,5,China,china,Simplified Chinese
+3631,Profile_1,China,Female,Year 7,ChangLe,C,64.7058823529411,10,2,,1,1,1,8,8,China,china,Simplified Chinese
+3632,Profile_1,China,Male,Year 7,ChangLe,C,49.0196078431372,5,-1,,0,0,1,6,8,China,china,Simplified Chinese
+3633,Profile_1,China,Female,Year 7,ChangLe,C,54.9019607843137,13,4,,1,1,0,9,5,China,china,Simplified Chinese
+3634,Profile_1,China,Female,Year 7,ChangLe,C,60.7843137254901,9,4,,0,0,0,5,11,China,china,Simplified Chinese
+3635,Profile_1,China,Male,Year 7,ChangLe,C,51.9607843137255,8,1,,0,1,1,7,7,China,china,Simplified Chinese
+3636,Profile_1,China,Female,Year 7,ChangLe,C,53.9215686274509,11,3,,1,0,1,8,9,China,china,Simplified Chinese
+3637,Profile_2,China,Male,Year 7,ChangLe,C,71.5686274509803,13,4,,0,1,0,9,7,China,china,Simplified Chinese
+3638,Profile_1,China,Female,Year 7,ChangLe,C,57.8431372549019,11,5,,0,0,1,6,9,China,china,Simplified Chinese
+3639,Profile_1,China,Female,Year 7,ChangLe,C,67.6470588235294,10,1,,1,1,1,9,10,China,china,Simplified Chinese
+3640,Profile_1,China,Male,Year 7,ChangLe,C,64.7058823529411,9,-1,,0,1,0,10,7,China,china,Simplified Chinese
+3641,Profile_1,China,Female,Year 7,ChangLe,C,70.5882352941176,4,2,,1,0,0,2,9,China,china,Simplified Chinese
+3642,Profile_2,China,Female,Year 7,ChangLe,C,63.7254901960784,9,0,,1,0,1,9,6,China,china,Simplified Chinese
+3643,Profile_1,China,Female,Year 7,ChangLe,C,57.8431372549019,5,-1,,1,0,1,6,8,China,china,Simplified Chinese
+3644,Profile_2,China,Male,Year 7,ChangLe,C,65.6862745098039,7,2,,1,1,1,5,5,China,china,Simplified Chinese
+3645,Profile_1,China,Female,Year 7,ChangLe,C,48.0392156862745,8,-2,,1,0,1,10,5,China,china,Simplified Chinese
+3646,Profile_1,China,Female,Year 7,ChangLe,C,75.4901960784313,8,-3,,0,1,1,11,5,China,china,Simplified Chinese
+3647,Profile_2,China,Male,Year 7,ChangLe,C,50,10,0,,0,0,1,10,8,China,china,Simplified Chinese
+3648,Profile_2,China,Male,Year 7,ChangLe,C,66.6666666666666,7,0,,1,0,1,7,12,China,china,Simplified Chinese
+3649,Profile_1,China,Male,Year 7,ChangLe,C,48.0392156862745,13,5,,1,0,1,8,10,China,china,Simplified Chinese
+3650,Profile_1,China,Female,Year 7,ChangLe,C,50.9803921568627,6,-3,,1,0,0,9,7,China,china,Simplified Chinese
+3651,Profile_1,China,Male,Year 7,ChangLe,C,48.0392156862745,7,-2,,0,1,1,9,9,China,china,Simplified Chinese
+3652,Profile_1,China,Male,Year 7,ChangLe,C,67.6470588235294,9,1,,0,0,1,8,10,China,china,Simplified Chinese
+3654,Profile_1,China,Male,Year 7,ChangLe,C,55.8823529411764,10,-2,,1,0,1,12,9,China,china,Simplified Chinese
+3659,Profile_1,China,Male,Year 7,ChangLe,C,55.8823529411764,3,-4,,1,0,1,7,4,China,china,Simplified Chinese
+3660,Profile_1,China,Male,Year 7,ChangLe,C,55.8823529411764,6,2,,0,1,0,4,5,China,china,Simplified Chinese
+3826,Profile_1,China,Other,Year 8,QingHe,A,68.6274509803921,15,3,,0,0,0,12,10,China,china,Simplified Chinese
+3827,Profile_1,China,Other,Year 8,QingHe,A,63.7254901960784,14,3,,0,0,0,11,12,China,china,Simplified Chinese
+3828,Profile_1,China,Male,Year 8,QingHe,A,83.3333333333333,8,-1,,0,0,0,9,10,China,china,Simplified Chinese
+3829,Profile_1,China,Male,Year 8,QingHe,A,50.9803921568627,12,4,,0,0,0,8,8,China,china,Simplified Chinese
+3830,Profile_1,China,Male,Year 8,QingHe,A,55.8823529411764,15,4,,0,0,0,11,10,China,china,Simplified Chinese
+3831,Profile_1,China,Female,Year 8,QingHe,A,68.6274509803921,7,1,,0,0,0,6,8,China,china,Simplified Chinese
+3832,Profile_1,China,Female,Year 8,QingHe,A,64.7058823529411,10,1,,0,0,0,9,14,China,china,Simplified Chinese
+3833,Profile_1,China,Male,Year 8,QingHe,A,58.8235294117647,12,3,,0,0,0,9,11,China,china,Simplified Chinese
+3834,Profile_1,China,Male,Year 8,QingHe,A,53.9215686274509,15,0,,0,0,0,15,8,China,china,Simplified Chinese
+3835,Profile_2,China,Female,Year 8,QingHe,A,63.7254901960784,14,3,,0,0,0,11,8,China,china,Simplified Chinese
+3836,Profile_1,China,Female,Year 8,QingHe,A,54.9019607843137,11,2,,0,0,0,9,4,China,china,Simplified Chinese
+3837,Profile_1,China,Male,Year 8,QingHe,A,54.9019607843137,11,0,,0,0,0,11,12,China,china,Simplified Chinese
+3838,Profile_1,China,Male,Year 8,QingHe,A,59.8039215686274,6,0,,0,0,0,6,4,China,china,Simplified Chinese
+3839,Profile_2,China,Female,Year 8,QingHe,A,69.6078431372549,10,3,,0,0,0,7,9,China,china,Simplified Chinese
+3840,Profile_1,China,Male,Year 8,QingHe,A,46.078431372549,8,3,,0,0,0,5,13,China,china,Simplified Chinese
+3842,Profile_1,China,Female,Year 8,QingHe,A,61.7647058823529,6,1,,0,0,0,5,9,China,china,Simplified Chinese
+3843,Profile_1,China,Female,Year 8,QingHe,A,55.8823529411764,14,4,,0,0,0,10,12,China,china,Simplified Chinese
+3845,Profile_1,China,Female,Year 8,QingHe,A,52.9411764705882,12,0,,0,0,0,12,5,China,china,Simplified Chinese
+3846,Profile_1,China,Other,Year 8,QingHe,A,43.1372549019607,4,-6,,0,0,0,10,3,China,china,Simplified Chinese
+3847,Profile_1,China,Female,Year 8,QingHe,A,48.0392156862745,9,4,,0,0,0,5,7,China,china,Simplified Chinese
+3848,Profile_1,China,Female,Year 8,QingHe,A,72.5490196078431,12,1,,0,0,0,11,3,China,china,Simplified Chinese
+3849,Profile_1,China,Female,Year 8,QingHe,A,47.0588235294117,9,4,,0,0,0,5,7,China,china,Simplified Chinese
+3852,Profile_1,China,Other,Year 8,QingHe,A,56.8627450980392,7,0,,0,0,0,7,3,China,china,Simplified Chinese
+3854,Profile_1,China,Female,Year 8,QingHe,A,61.7647058823529,10,1,,0,0,0,9,8,China,china,Simplified Chinese
+3861,Profile_1,China,Male,Year 8,QingHe,A,50.9803921568627,8,-1,,0,0,0,9,6,China,china,Simplified Chinese
+3862,Profile_1,China,Female,Year 8,QingHe,A,57.8431372549019,12,0,,0,0,0,12,8,China,china,Simplified Chinese
+3863,Profile_1,China,Female,Year 8,QingHe,A,50.9803921568627,13,3,,0,0,0,10,7,China,china,Simplified Chinese
+3864,Profile_1,China,Male,Year 8,QingHe,A,58.8235294117647,8,0,,0,0,0,8,10,China,china,Simplified Chinese
+3865,Profile_2,China,Female,Year 8,QingHe,A,52.9411764705882,3,-4,,0,0,0,7,4,China,china,Simplified Chinese
+3866,Profile_1,China,Other,Year 8,QingHe,A,62.7450980392156,11,2,,0,0,0,9,9,China,china,Simplified Chinese
+3867,Profile_1,China,Female,Year 8,QingHe,A,50,2,-3,,0,0,0,5,4,China,china,Simplified Chinese
+3868,Profile_1,China,Male,Year 8,QingHe,A,45.0980392156862,4,0,,0,0,0,4,6,China,china,Simplified Chinese
+3869,Profile_1,China,Male,Year 8,QingHe,A,47.0588235294117,8,6,,0,0,0,2,4,China,china,Simplified Chinese
+3870,Profile_1,China,Female,Year 8,QingHe,A,52.9411764705882,9,2,,0,0,0,7,8,China,china,Simplified Chinese
+3871,Profile_1,China,Female,Year 8,QingHe,A,57.8431372549019,8,-2,,0,0,0,10,10,China,china,Simplified Chinese
+3872,Profile_2,China,Male,Year 8,QingHe,A,47.0588235294117,5,-1,,0,0,0,6,5,China,china,Simplified Chinese
+3876,Profile_2,China,Other,Year 8,QingHe,B,68.6274509803921,12,2,,0,0,1,10,6,China,china,Simplified Chinese
+3879,Profile_1,China,Male,Year 8,QingHe,B,64.7058823529411,14,-1,,0,1,0,15,6,China,china,Simplified Chinese
+3880,Profile_1,China,Other,Year 8,QingHe,B,71.5686274509803,12,1,,0,0,0,11,7,China,china,Simplified Chinese
+3881,Profile_1,China,Female,Year 8,QingHe,B,43.1372549019607,12,5,,1,0,0,7,8,China,china,Simplified Chinese
+3882,Profile_1,China,Female,Year 8,QingHe,B,43.1372549019607,6,4,,1,1,1,2,6,China,china,Simplified Chinese
+3883,Profile_1,China,Other,Year 8,QingHe,B,58.8235294117647,10,-1,,0,0,1,11,9,China,china,Simplified Chinese
+3886,Profile_1,China,Male,Year 8,QingHe,B,52.9411764705882,12,3,,0,0,1,9,7,China,china,Simplified Chinese
+3887,Profile_2,China,Female,Year 8,QingHe,B,67.6470588235294,13,3,,0,0,1,10,5,China,china,Simplified Chinese
+3888,Profile_1,China,Male,Year 8,QingHe,B,55.8823529411764,11,4,,0,0,1,7,7,China,china,Simplified Chinese
+3889,Profile_1,China,Female,Year 8,QingHe,B,71.5686274509803,14,6,,0,0,1,8,9,China,china,Simplified Chinese
+3890,Profile_1,China,Male,Year 8,QingHe,B,50,10,4,,0,0,0,6,6,China,china,Simplified Chinese
+3892,Profile_1,China,Female,Year 8,QingHe,B,57.8431372549019,9,3,,0,0,0,6,6,China,china,Simplified Chinese
+3893,Profile_1,China,Female,Year 8,QingHe,B,69.6078431372549,15,1,,1,0,1,14,7,China,china,Simplified Chinese
+3894,Profile_1,China,Female,Year 8,QingHe,B,53.9215686274509,11,0,,0,1,0,11,8,China,china,Simplified Chinese
+3895,Profile_1,China,Female,Year 8,QingHe,B,62.7450980392156,10,1,,1,0,1,9,8,China,china,Simplified Chinese
+3896,Profile_1,China,Male,Year 8,QingHe,B,46.078431372549,5,-5,,0,0,0,10,2,China,china,Simplified Chinese
+3898,Profile_1,China,Female,Year 8,QingHe,B,48.0392156862745,6,2,,0,0,0,4,6,China,china,Simplified Chinese
+3899,Profile_1,China,Male,Year 8,QingHe,B,72.5490196078431,13,3,,0,0,0,10,6,China,china,Simplified Chinese
+3900,Profile_1,China,Male,Year 8,QingHe,B,53.9215686274509,10,-2,,0,1,0,12,15,China,china,Simplified Chinese
+3901,Profile_1,China,Male,Year 8,QingHe,B,49.0196078431372,14,1,,1,1,1,13,3,China,china,Simplified Chinese
+3902,Profile_1,China,Male,Year 8,QingHe,B,49.0196078431372,9,3,,1,0,0,6,7,China,china,Simplified Chinese
+3903,Profile_1,China,Female,Year 8,QingHe,B,63.7254901960784,15,3,,1,0,1,12,7,China,china,Simplified Chinese
+3904,Profile_1,China,Male,Year 8,QingHe,B,61.7647058823529,14,0,,0,1,0,14,11,China,china,Simplified Chinese
+3905,Profile_1,China,Other,Year 8,QingHe,B,50,7,0,,0,0,1,7,4,China,china,Simplified Chinese
+3907,Profile_1,China,Female,Year 9,QingHe,B,43.1372549019607,4,-1,,1,1,0,5,6,China,china,Simplified Chinese
+3908,Profile_1,China,Male,Year 8,QingHe,B,46.078431372549,10,1,,0,0,1,9,11,China,china,Simplified Chinese
+3909,Profile_1,China,Female,Year 8,QingHe,B,56.8627450980392,10,0,,1,0,0,10,7,China,china,Simplified Chinese
+3910,Profile_1,China,Other,Year 8,QingHe,B,50,13,3,,1,0,0,10,5,China,china,Simplified Chinese
+3911,Profile_1,China,Female,Year 8,QingHe,B,65.6862745098039,11,1,,0,0,0,10,9,China,china,Simplified Chinese
+3912,Profile_1,China,Male,Year 8,QingHe,B,61.7647058823529,2,-7,,0,0,0,9,5,China,china,Simplified Chinese
+3913,Profile_1,China,Male,Year 8,QingHe,B,50,2,-1,,1,1,0,3,11,China,china,Simplified Chinese
+3915,Profile_2,China,Female,Year 8,QingHe,B,66.6666666666666,8,-1,,1,0,1,9,5,China,china,Simplified Chinese
+3916,Profile_1,China,Female,Year 8,QingHe,B,50.9803921568627,7,0,,1,0,1,7,4,China,china,Simplified Chinese
+3917,Profile_1,China,Female,Year 8,QingHe,B,51.9607843137255,8,3,,1,0,1,5,6,China,china,Simplified Chinese
+3918,Profile_1,China,Male,Year 8,QingHe,B,50,7,2,,0,0,0,5,10,China,china,Simplified Chinese
+3919,Profile_1,China,Male,Year 8,QingHe,B,50,14,3,,0,0,1,11,5,China,china,Simplified Chinese
+3920,Profile_2,China,Male,Year 8,QingHe,B,57.8431372549019,8,3,,0,0,1,5,6,China,china,Simplified Chinese
+3921,Profile_1,China,Male,Year 8,QingHe,B,48.0392156862745,7,0,,1,0,0,7,5,China,china,Simplified Chinese
+3922,Profile_1,China,Female,Year 8,QingHe,B,43.1372549019607,3,-4,,0,1,1,7,4,China,china,Simplified Chinese
+3926,Profile_1,China,Male,Year 8,QingHe,C,61.7647058823529,13,9,,0,0,1,4,8,China,china,Simplified Chinese
+3928,Profile_2,China,Other,Year 8,QingHe,C,72.5490196078431,13,1,,1,1,1,12,7,China,china,Simplified Chinese
+3929,Profile_1,China,Female,Year 8,QingHe,C,50,12,2,,1,0,0,10,10,China,china,Simplified Chinese
+3930,Profile_1,China,Male,Year 8,QingHe,C,54.9019607843137,15,1,,0,1,0,14,11,China,china,Simplified Chinese
+3931,Profile_1,China,Other,Year 8,QingHe,C,49.0196078431372,5,0,,1,0,1,5,2,China,china,Simplified Chinese
+3932,Profile_1,China,Other,Year 8,QingHe,C,46.078431372549,5,0,,1,0,1,5,6,China,china,Simplified Chinese
+3935,Profile_2,China,Male,Year 8,QingHe,C,56.8627450980392,9,2,,0,1,1,7,7,China,china,Simplified Chinese
+3936,Profile_1,China,Male,Year 8,QingHe,C,61.7647058823529,11,1,,1,1,1,10,6,China,china,Simplified Chinese
+3937,Profile_1,China,Female,Year 8,QingHe,C,52.9411764705882,12,1,,0,0,1,11,6,China,china,Simplified Chinese
+3938,Profile_1,China,Female,Year 8,QingHe,C,60.7843137254901,11,0,,0,0,1,11,8,China,china,Simplified Chinese
+3939,Profile_1,China,Female,Year 8,QingHe,C,43.1372549019607,6,0,,1,0,1,6,2,China,china,Simplified Chinese
+3940,Profile_1,China,Female,Year 8,QingHe,C,44.1176470588235,5,-2,,0,0,0,7,4,China,china,Simplified Chinese
+3941,Profile_1,China,Female,Year 8,QingHe,C,59.8039215686274,9,0,,1,0,0,9,6,China,china,Simplified Chinese
+3942,Profile_1,China,Male,Year 8,QingHe,C,67.6470588235294,14,0,,0,0,0,14,8,China,china,Simplified Chinese
+3943,Profile_1,China,Other,Year 8,QingHe,C,48.0392156862745,8,1,,0,0,0,7,5,China,china,Simplified Chinese
+3944,Profile_1,China,Other,Year 8,QingHe,C,49.0196078431372,6,-1,,0,0,0,7,5,China,china,Simplified Chinese
+3945,Profile_1,China,Female,Year 8,QingHe,C,68.6274509803921,10,1,,0,0,0,9,7,China,china,Simplified Chinese
+3946,Profile_1,China,Male,Year 8,QingHe,C,56.8627450980392,15,3,,0,0,0,12,10,China,china,Simplified Chinese
+3948,Profile_2,China,Female,Year 8,QingHe,C,50,8,2,,0,0,1,6,8,China,china,Simplified Chinese
+3949,Profile_1,China,Female,Year 8,QingHe,C,65.6862745098039,12,4,,0,0,0,8,7,China,china,Simplified Chinese
+3950,Profile_1,China,Male,Year 8,QingHe,C,55.8823529411764,11,0,,0,0,1,11,4,China,china,Simplified Chinese
+3951,Profile_1,China,Male,Year 8,QingHe,C,63.7254901960784,9,-2,,0,1,1,11,9,China,china,Simplified Chinese
+3953,Profile_1,China,Female,Year 8,QingHe,C,57.8431372549019,3,-8,,1,0,0,11,11,China,china,Simplified Chinese
+3954,Profile_1,China,Male,Year 8,QingHe,C,45.0980392156862,8,-1,,0,0,1,9,6,China,china,Simplified Chinese
+3955,Profile_1,China,Female,Year 8,QingHe,C,53.9215686274509,11,2,,1,0,1,9,4,China,china,Simplified Chinese
+3956,Profile_2,China,Other,Year 8,QingHe,C,55.8823529411764,9,0,,0,0,1,9,6,China,china,Simplified Chinese
+3957,Profile_1,China,Other,Year 8,QingHe,C,50,6,-3,,0,0,0,9,6,China,china,Simplified Chinese
+3958,Profile_1,China,Male,Year 8,QingHe,C,55.8823529411764,14,3,,0,0,1,11,5,China,china,Simplified Chinese
+3959,Profile_1,China,Male,Year 8,QingHe,C,44.1176470588235,2,-1,,0,0,0,3,9,China,china,Simplified Chinese
+3961,Profile_1,China,Female,Year 8,QingHe,C,53.9215686274509,14,2,,0,1,1,12,8,China,china,Simplified Chinese
+3962,Profile_1,China,Female,Year 8,QingHe,C,68.6274509803921,10,0,,0,0,0,10,5,China,china,Simplified Chinese
+3963,Profile_2,China,Female,Year 8,QingHe,C,50,10,0,,0,0,1,10,7,China,china,Simplified Chinese
+3964,Profile_1,China,Female,Year 8,QingHe,C,63.7254901960784,12,1,,0,0,1,11,5,China,china,Simplified Chinese
+3965,Profile_2,China,Male,Year 8,QingHe,C,54.9019607843137,4,-4,,1,0,1,8,5,China,china,Simplified Chinese
+3966,Profile_1,China,Male,Year 8,QingHe,C,43.1372549019607,7,3,,0,0,1,4,3,China,china,Simplified Chinese
+3967,Profile_1,China,Female,Year 8,QingHe,C,50,11,0,,0,1,0,11,13,China,china,Simplified Chinese
+3969,Profile_1,China,Male,Year 8,QingHe,C,50,9,5,,1,0,0,4,5,China,china,Simplified Chinese
+3970,Profile_1,China,Female,Year 8,QingHe,C,59.8039215686274,2,-6,,1,0,0,8,10,China,china,Simplified Chinese
+3971,Profile_1,China,Other,Year 8,QingHe,C,59.8039215686274,13,0,,0,0,1,13,9,China,china,Simplified Chinese
+3972,Profile_2,China,Male,Year 8,QingHe,C,48.0392156862745,11,-3,,0,0,0,14,5,China,china,Simplified Chinese
+3973,Profile_1,China,Male,Year 8,QingHe,C,43.1372549019607,4,0,,0,0,0,4,3,China,china,Simplified Chinese
+3974,Profile_2,China,Male,Year 8,QingHe,C,48.0392156862745,7,4,,1,0,1,3,5,China,china,Simplified Chinese
+3975,Profile_2,China,Male,Year 8,QingHe,C,66.6666666666666,12,-1,,1,1,1,13,6,China,china,Simplified Chinese
+472,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,A,50.9803921568627,13,2,,0,0,0,11,8,Brazil,brazil,Portuguese
+474,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,A,57.8431372549019,11,4,,0,0,0,7,11,Brazil,brazil,Portuguese
+4753,Profile_1,India,Female,Year 9,Shikha,A,56.8627450980392,10,1,,0,0,0,9,10,India,india,English
+4754,Profile_1,India,Female,Year 9,Shikha,A,71.5686274509803,10,-5,,0,0,0,15,12,India,india,English
+4755,Profile_2,India,Male,Year 9,Shikha,A,70.5882352941176,5,-1,,0,0,0,6,11,India,india,English
+4756,Profile_1,India,Female,Year 8,Shikha,A,54.9019607843137,3,-1,,0,0,0,4,15,India,india,English
+4757,Profile_2,India,Female,Year 8,Shikha,A,72.5490196078431,10,0,,0,0,0,10,17,India,india,English
+4758,Profile_2,India,Female,Year 8,Shikha,A,50,14,7,,0,0,0,7,13,India,india,English
+4759,Profile_2,India,Male,Year 8,Shikha,A,66.6666666666666,14,10,,0,0,0,4,16,India,india,English
+476,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,A,68.6274509803921,12,4,,0,0,0,8,10,Brazil,brazil,Portuguese
+4766,Profile_1,India,Female,Year 7,Shikha,A,42.156862745098,,,,0,0,0,4,6,India,india,English
+4767,Profile_1,India,Male,Year 7,Shikha,A,56.8627450980392,9,1,,0,0,0,9,8,India,india,English
+4768,Profile_1,India,Female,Year 7,Shikha,A,55.8823529411764,9,1,,0,0,0,8,11,India,india,English
+4769,Profile_1,India,Female,Year 7,Shikha,A,66.6666666666666,8,5,,0,0,0,3,13,India,india,English
+477,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,A,73.5294117647058,8,0,,0,0,0,8,9,Brazil,brazil,Portuguese
+4770,Profile_1,India,Female,Year 7,Shikha,A,68.6274509803921,12,5,,0,0,0,7,11,India,india,English
+4778,Profile_1,India,Female,Year 9,Shikha,B,77.4509803921568,13,1,,1,0,0,10,8,India,india,English
+4779,Profile_1,India,Male,Year 9,Shikha,B,57.8431372549019,13,1,,1,1,1,12,11,India,india,English
+478,Profile_2,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,A,58.8235294117647,13,2,,0,0,0,11,10,Brazil,brazil,Portuguese
+4780,Profile_1,India,Female,Year 9,Shikha,B,65.6862745098039,13,0,,0,0,1,13,13,India,india,English
+4781,Profile_2,India,Female,Year 8,Shikha,B,34.313725490196,5,-4,,1,0,0,9,17,India,india,English
+4782,Profile_2,India,Male,Year 8,Shikha,B,44.1176470588235,3,-4,,1,1,1,7,15,India,india,English
+4783,Profile_2,India,Male,Year 8,Shikha,B,85.2941176470588,14,1,,1,1,0,13,14,India,india,English
+4784,Profile_2,India,Female,Year 8,Shikha,B,61.7647058823529,12,1,,0,1,1,11,12,India,india,English
+4791,Profile_1,India,Female,Year 7,Shikha,B,65.6862745098039,11,3,,1,1,1,8,13,India,india,English
+4792,Profile_1,India,Female,Year 7,Shikha,B,47.0588235294117,3,-2,,1,1,1,5,9,India,india,English
+4793,Profile_1,India,Female,Year 7,Shikha,B,75.4901960784313,8,1,,0,0,0,7,8,India,india,English
+4794,Profile_1,India,Female,Year 7,Shikha,B,50,4,-10,,1,0,0,14,13,India,india,English
+4803,Profile_1,India,Male,Year 9,Shikha,C,62.7450980392156,5,2,,0,1,1,3,4,India,india,English
+4804,Profile_1,India,Male,Year 9,Shikha,C,62.7450980392156,10,0,,0,1,1,10,2,India,india,English
+4805,Profile_1,India,Male,Year 9,Shikha,C,57.8431372549019,15,6,,0,0,0,9,15,India,india,English
+4806,Profile_2,India,Male,Year 9,Shikha,C,62.7450980392156,10,3,,1,1,1,13,9,India,india,English
+4807,Profile_1,India,Female,Year 8,Shikha,C,52.9411764705882,10,3,,0,0,0,7,15,India,india,English
+4808,Profile_2,India,Male,Year 8,Shikha,C,50.9803921568627,14,5,,1,1,1,9,10,India,india,English
+4809,Profile_1,India,Male,Year 8,Shikha,C,81.3725490196078,15,0,,1,1,0,15,15,India,india,English
+481,Profile_2,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,A,67.6470588235294,2,-3,,0,0,0,5,5,Brazil,brazil,Portuguese
+4810,Profile_1,India,Male,Year 8,Shikha,C,59.8039215686274,6,-3,,0,0,0,9,16,India,india,English
+4817,Profile_1,India,Male,Year 7,Shikha,C,59.8039215686274,11,1,,0,0,1,10,10,India,india,English
+4818,Profile_1,India,Male,Year 7,Shikha,C,53.9215686274509,11,1,,1,1,0,10,8,India,india,English
+4819,Profile_1,India,Female,Year 7,Shikha,C,52.9411764705882,2,-5,,1,0,1,7,6,India,india,English
+482,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,A,52.9411764705882,5,-1,,0,0,0,6,4,Brazil,brazil,Portuguese
+4820,Profile_1,India,Female,Year 7,Shikha,C,53.9215686274509,9,-1,,0,1,1,10,9,India,india,English
+4823,Profile_1,India,Male,Year 7,Shikha,C,53.9215686274509,3,-4,,1,0,0,7,9,India,india,English
+483,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,A,39.2156862745098,10,1,,0,0,0,9,10,Brazil,brazil,Portuguese
+486,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,A,61.7647058823529,7,2,,0,0,0,5,5,Brazil,brazil,Portuguese
+488,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,A,58.8235294117647,11,,,0,0,0,,11,Brazil,brazil,Portuguese
+489,Profile_2,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,A,48.0392156862745,4,4,,0,0,0,2,7,Brazil,brazil,Portuguese
+490,Profile_2,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,A,48.0392156862745,6,4,,0,0,0,2,2,Brazil,brazil,Portuguese
+492,Profile_2,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,A,59.8039215686274,7,0,,0,0,0,12,8,Brazil,brazil,Portuguese
+494,Profile_2,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,A,62.7450980392156,12,0,,0,0,0,12,4,Brazil,brazil,Portuguese
+495,Profile_1,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,A,58.8235294117647,13,3,,0,0,0,8,6,Brazil,brazil,Portuguese
+496,Profile_1,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,A,58.8235294117647,11,3,,0,0,0,8,9,Brazil,brazil,Portuguese
+497,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,A,58.8235294117647,5,-2,,0,0,0,7,5,Brazil,brazil,Portuguese
+498,Profile_2,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,A,51.9607843137255,8,1,,0,0,0,7,8,Brazil,brazil,Portuguese
+499,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,A,50,8,-1,,0,0,0,9,6,Brazil,brazil,Portuguese
+503,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,A,40.1960784313725,6,3,,0,0,0,3,5,Brazil,brazil,Portuguese
+518,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,B,37.2549019607843,8,1,,1,1,1,7,6,Brazil,brazil,Portuguese
+519,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,B,65.6862745098039,6,-3,,1,0,1,9,10,Brazil,brazil,Portuguese
+521,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,B,37.2549019607843,4,-4,,1,0,1,8,3,Brazil,brazil,Portuguese
+523,Profile_2,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,B,39.2156862745098,11,0,,1,1,1,11,9,Brazil,brazil,Portuguese
+525,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,B,43.1372549019607,8,3,,1,0,1,5,2,Brazil,brazil,Portuguese
+528,Profile_2,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,B,41.1764705882352,7,1,,1,0,1,6,8,Brazil,brazil,Portuguese
+533,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,B,45.0980392156862,9,5,,1,1,1,4,7,Brazil,brazil,Portuguese
+536,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,B,53.9215686274509,6,1,,1,1,1,5,3,Brazil,brazil,Portuguese
+537,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,B,58.8235294117647,11,0,,0,1,1,11,7,Brazil,brazil,Portuguese
+538,Profile_2,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,B,62.7450980392156,5,-2,,1,1,1,7,5,Brazil,brazil,Portuguese
+539,Profile_2,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,B,48.0392156862745,8,4,,1,1,0,4,7,Brazil,brazil,Portuguese
+543,Profile_1,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,B,49.0196078431372,7,0,,1,1,1,7,7,Brazil,brazil,Portuguese
+544,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,B,55.8823529411764,6,-3,,1,0,1,6,6,Brazil,brazil,Portuguese
+545,Profile_1,Brazil,Male,Year 9,CEPI de AplicaÃ§Ã£o,B,63.7254901960784,3,-3,,1,1,1,6,5,Brazil,brazil,Portuguese
+546,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,B,63.7254901960784,10,-1,,1,1,0,11,9,Brazil,brazil,Portuguese
+547,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,B,53.9215686274509,11,2,,1,1,1,9,5,Brazil,brazil,Portuguese
+551,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,B,54.9019607843137,7,4,,1,0,1,3,5,Brazil,brazil,Portuguese
+552,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,B,57.8431372549019,4,0,,0,1,1,4,2,Brazil,brazil,Portuguese
+553,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,B,50,8,-2,,1,1,1,10,5,Brazil,brazil,Portuguese
+571,Profile_2,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,C,52.9411764705882,9,0,,1,1,1,9,7,Brazil,brazil,Portuguese
+573,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,C,55.8823529411764,10,2,,1,0,1,8,7,Brazil,brazil,Portuguese
+574,Profile_1,Brazil,Male,Year 8,CEPI de AplicaÃ§Ã£o,C,36.2745098039215,5,-2,,1,1,1,7,5,Brazil,brazil,Portuguese
+575,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,C,36.2745098039215,8,1,,1,0,1,7,9,Brazil,brazil,Portuguese
+576,Profile_2,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,C,53.9215686274509,6,2,,1,1,0,4,5,Brazil,brazil,Portuguese
+581,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,C,70.5882352941176,10,5,,0,0,1,5,6,Brazil,brazil,Portuguese
+585,Profile_1,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,C,58.8235294117647,7,-4,,1,1,1,11,5,Brazil,brazil,Portuguese
+593,Profile_2,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,C,51.9607843137255,7,1,,1,1,1,6,5,Brazil,brazil,Portuguese
+594,Profile_2,UAE,Male,Year 7,Victorian,A,67.6470588235294,8,1,,0,0,0,7,12,UAE,uae,English
+595,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,C,60.7843137254901,11,3,,0,0,1,8,10,Brazil,brazil,Portuguese
+597,Profile_2,Brazil,Female,Year 8,CEPI de AplicaÃ§Ã£o,C,56.8627450980392,9,1,,1,1,1,8,4,Brazil,brazil,Portuguese
+598,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,C,42.156862745098,11,7,,1,1,0,4,7,Brazil,brazil,Portuguese
+601,Profile_1,Brazil,Female,Year 9,CEPI de AplicaÃ§Ã£o,C,49.0196078431372,9,1,,1,1,1,8,6,Brazil,brazil,Portuguese
+605,Profile_2,UAE,Male,Year 7,Victorian,A,52.9411764705882,8,2,,0,0,0,6,9,UAE,uae,English
+608,Profile_2,UAE,Female,Year 7,Victorian,A,63.7254901960784,6,-1,,0,0,0,5,11,UAE,uae,English
+609,Profile_2,UAE,Female,Year 7,Victorian,A,63.7254901960784,4,-1,,0,0,0,5,9,UAE,uae,English
+610,Profile_1,UAE,Female,Year 7,Victorian,A,32.3529411764705,4,-2,,0,0,0,6,13,UAE,uae,English
+614,Profile_1,UAE,Male,Year 7,Victorian,A,62.7450980392156,14,4,,0,0,0,10,10,UAE,uae,English
+617,Profile_2,UAE,Male,Year 7,Victorian,A,62.7450980392156,3,0,,0,0,0,3,14,UAE,uae,English
+619,Profile_1,UAE,Male,Year 7,Victorian,A,55.8823529411764,6,-1,,0,0,0,7,8,UAE,uae,English
+621,Profile_1,UAE,Female,Year 7,Victorian,A,48.0392156862745,2,1,,0,0,0,6,9,UAE,uae,English
+622,Profile_1,UAE,Female,Year 7,Victorian,A,49.0196078431372,2,1,,0,0,0,1,6,UAE,uae,English
+626,Profile_2,UAE,Female,Year 7,Victorian,B,67.6470588235294,,,,0,1,1,6,8,UAE,uae,English
+627,Profile_1,UAE,Female,Year 7,Victorian,B,67.6470588235294,7,,,0,0,1,,11,UAE,uae,English
+628,Profile_1,UAE,Female,Year 7,Victorian,B,40.1960784313725,7,,,0,1,1,,6,UAE,uae,English
+630,Profile_1,UAE,Female,Year 7,Victorian,B,79.4117647058823,7,,,1,1,0,5,11,UAE,uae,English
+631,Profile_1,UAE,Female,Year 7,Victorian,B,33.3333333333333,7,1,,1,0,0,4,11,UAE,uae,English
+633,Profile_1,UAE,Female,Year 7,Victorian,B,49.0196078431372,5,1,,0,0,0,4,9,UAE,uae,English
+635,Profile_2,UAE,Female,Year 7,Victorian,B,56.8627450980392,,,,1,1,1,3,3,UAE,uae,English
+638,Profile_2,UAE,Female,Year 7,Victorian,B,54.9019607843137,5,2,,1,1,0,6,11,UAE,uae,English
+640,Profile_1,UAE,Female,Year 7,Victorian,B,48.0392156862745,8,2,,1,0,0,6,6,UAE,uae,English
+643,Profile_1,UAE,Male,Year 7,Victorian,B,65.6862745098039,8,0,,1,1,0,8,10,UAE,uae,English
+648,Profile_1,UAE,Male,Year 7,Victorian,B,65.6862745098039,8,0,,0,0,0,8,9,UAE,uae,English
+649,Profile_2,UAE,Male,Year 7,Victorian,B,50.9803921568627,,,,1,0,0,5,10,UAE,uae,English
+650,Profile_1,UAE,Female,Year 7,Victorian,B,,,,,0,0,0,3,12,UAE,uae,English
+651,Profile_2,UAE,Male,Year 7,Victorian,B,51.9607843137255,6,5,,0,1,1,1,9,UAE,uae,English
+655,Profile_1,UAE,Male,Year 7,Victorian,B,52.9411764705882,6,3,,1,1,0,3,6,UAE,uae,English
+657,Profile_1,UAE,Female,Year 7,Victorian,B,66.6666666666666,0,-8,,1,0,0,8,5,UAE,uae,English
+658,Profile_1,UAE,Male,Year 7,Victorian,B,58.8235294117647,4,-1,,0,1,0,5,14,UAE,uae,English
+660,Profile_1,UAE,Male,Year 7,Victorian,C,53.9215686274509,2,-3,,0,1,0,5,8,UAE,uae,English
+662,Profile_1,UAE,Female,Year 7,Victorian,C,71.5686274509803,8,-3,,1,1,1,4,9,UAE,uae,English
+663,Profile_2,UAE,Female,Year 7,Victorian,C,55.8823529411764,8,-3,,1,1,0,11,13,UAE,uae,English
+664,Profile_1,UAE,prefer not to sayÂ ,Year 7,Victorian,C,59.8039215686274,11,2,,1,1,1,9,6,UAE,uae,English
+672,Profile_1,UAE,prefer not to sayÂ ,Year 7,Victorian,C,55.8823529411764,2,-1,,1,0,0,3,13,UAE,uae,English
+675,Profile_2,UAE,Female,Year 7,Victorian,C,58.8235294117647,,,,0,1,1,6,9,UAE,uae,English
+676,Profile_1,UAE,Male,Year 7,Victorian,C,58.8235294117647,10,,,1,0,1,6,7,UAE,uae,English
+678,Profile_1,UAE,Male,Year 7,Victorian,C,62.7450980392156,10,,,0,1,0,,15,UAE,uae,English
+682,Profile_1,UAE,Male,Year 7,Victorian,C,50,3,-2,,1,1,0,5,10,UAE,uae,English
+688,Profile_2,UAE,Male,Year 7,Victorian,C,64.7058823529411,7,-1,,1,1,0,8,9,UAE,uae,English
+793,Profile_1,UAE,Female,Year 10,Shola,A,44.1176470588235,11,2,,0,0,0,10,10,UAE,uae,English
+794,Profile_1,UAE,Male,Year 9,Shola,A,44.1176470588235,11,2,,0,0,0,9,5,UAE,uae,English
+795,Profile_1,UAE,Male,Year 9,Shola,A,44.1176470588235,3,-7,,0,0,0,10,13,UAE,uae,English
+796,Profile_1,UAE,Male,Year 9,Shola,A,26.4705882352941,11,-1,,0,0,0,12,12,UAE,uae,English
+798,Profile_1,UAE,Male,Year 9,Shola,A,26.4705882352941,,,,0,0,0,1,3,UAE,uae,English
+801,Profile_1,UAE,Female,Year 9,Shola,A,53.9215686274509,0,-8,,0,0,0,4,7,UAE,uae,English
+802,Profile_1,UAE,Male,Year 9,Shola,A,50,0,-8,,0,0,0,8,14,UAE,uae,English
+808,Profile_1,UAE,Male,Year 9,Shola,A,37.2549019607843,9,-1,,0,0,0,10,6,UAE,uae,English
+809,Profile_1,UAE,Female,Year 9,Shola,A,61.7647058823529,4,0,,0,0,0,4,13,UAE,uae,English
+811,Profile_1,UAE,Male,Year 9,Shola,A,53.9215686274509,4,1,,0,0,0,3,4,UAE,uae,English
+814,Profile_1,UAE,Male,Year 9,Shola,A,28.4313725490196,13,2,,0,0,0,5,7,UAE,uae,English
+818,Profile_2,UAE,Female,Year 9,Shola,A,61.7647058823529,13,2,,0,0,0,11,13,UAE,uae,English
+820,Profile_1,UAE,Female,Year 9,Shola,A,67.6470588235294,6,-4,,0,0,0,10,12,UAE,uae,English
+821,Profile_1,UAE,Male,Year 9,Shola,A,43.1372549019607,12,1,,0,0,0,11,11,UAE,uae,English
+822,Profile_1,UAE,Male,Year 9,Shola,A,40.1960784313725,6,3,,0,0,0,3,9,UAE,uae,English
+823,Profile_1,UAE,Female,Year 9,Shola,A,69.6078431372549,14,1,,0,0,0,13,16,UAE,uae,English
+824,Profile_1,UAE,Female,Year 9,Shola,A,72.5490196078431,10,-4,,0,0,0,9,11,UAE,uae,English
+825,Profile_1,UAE,Female,Year 9,Shola,A,51.9607843137255,5,-4,,0,0,0,9,10,UAE,uae,English
+826,Profile_1,UAE,Male,Year 9,Shola,B,56.8627450980392,7,-2,,1,1,0,9,12,UAE,uae,English
+827,Profile_2,UAE,Female,Year 9,Shola,B,61.7647058823529,3,0,,1,0,1,3,7,UAE,uae,English
+828,Profile_1,UAE,Female,Year 9,Shola,B,53.9215686274509,,,,0,1,0,7,9,UAE,uae,English
+831,Profile_1,UAE,Male,Year 9,Shola,B,57.8431372549019,7,4,,0,0,0,3,5,UAE,uae,English
+833,Profile_1,UAE,prefer not to sayÂ ,Year 9,Shola,B,62.7450980392156,2,-5,,0,0,0,7,9,UAE,uae,English
+834,Profile_1,UAE,Female,Year 9,Shola,B,70.5882352941176,14,2,,0,0,0,11,14,UAE,uae,English
+835,Profile_1,UAE,Female,Year 9,Shola,B,68.6274509803921,14,2,,1,0,0,12,14,UAE,uae,English
+838,Profile_1,UAE,Female,Year 9,Shola,B,39.2156862745098,,,,0,1,1,14,6,UAE,uae,English
+839,Profile_1,UAE,Female,Year 9,Shola,B,39.2156862745098,,,,1,1,0,,11,UAE,uae,English
+845,Profile_1,UAE,Female,Year 9,Shola,B,59.8039215686274,11,5,,1,1,0,6,14,UAE,uae,English
+851,Profile_1,UAE,Female,Year 9,Shola,B,64.7058823529411,7,-1,,0,0,0,8,10,UAE,uae,English
+854,Profile_1,UAE,Female,Year 9,Shola,B,62.7450980392156,10,3,,1,0,1,7,8,UAE,uae,English
+856,Profile_1,UAE,Male,Year 9,Shola,B,53.9215686274509,,,,1,0,0,6,9,UAE,uae,English
+857,Profile_1,UAE,Male,Year 9,Shola,B,51.9607843137255,9,-2,,0,0,0,11,7,UAE,uae,English
+858,Profile_2,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,A,55.8823529411764,10,2,,0,0,0,8,1,Brazil,brazil,Portuguese
+859,Profile_1,UAE,Female,Year 9,Shola,C,70.5882352941176,8,-3,,1,0,0,11,11,UAE,uae,English
+860,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,A,64.7058823529411,9,1,,0,0,0,8,6,Brazil,brazil,Portuguese
+861,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,A,31.3725490196078,14,3,,0,0,0,11,5,Brazil,brazil,Portuguese
+862,Profile_1,UAE,Female,Year 9,Shola,C,62.7450980392156,7,1,,1,0,0,6,10,UAE,uae,English
+863,Profile_1,UAE,Female,Year 9,Shola,C,62.7450980392156,12,0,,0,0,0,12,17,UAE,uae,English
+864,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,A,50.9803921568627,9,-1,,0,0,0,10,6,Brazil,brazil,Portuguese
+866,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,A,57.8431372549019,12,4,,0,0,0,8,9,Brazil,brazil,Portuguese
+867,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,A,64.7058823529411,7,2,,0,0,0,5,7,Brazil,brazil,Portuguese
+868,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,A,67.6470588235294,11,1,,0,0,0,10,8,Brazil,brazil,Portuguese
+869,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,A,65.6862745098039,1,-8,,0,0,0,9,11,Brazil,brazil,Portuguese
+870,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,A,50,9,-2,,0,0,0,11,13,Brazil,brazil,Portuguese
+872,Profile_1,UAE,Female,Year 9,Shola,C,52.9411764705882,6,-2,,1,0,1,8,10,UAE,uae,English
+876,Profile_1,UAE,Male,Year 9,Shola,C,48.0392156862745,2,-3,,1,0,0,5,13,UAE,uae,English
+877,Profile_1,UAE,Female,Year 9,Shola,C,49.0196078431372,9,2,,1,0,1,7,10,UAE,uae,English
+878,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,B,60.7843137254901,9,0,,1,1,1,9,4,Brazil,brazil,Portuguese
+879,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,B,62.7450980392156,9,,,1,1,1,,6,Brazil,brazil,Portuguese
+880,Profile_2,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,B,57.8431372549019,9,-2,,1,0,1,6,8,Brazil,brazil,Portuguese
+882,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,B,57.8431372549019,4,-2,,1,1,1,6,8,Brazil,brazil,Portuguese
+883,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,B,57.8431372549019,14,,,1,1,1,,4,Brazil,brazil,Portuguese
+884,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,B,55.8823529411764,4,-3,,1,0,0,7,9,Brazil,brazil,Portuguese
+885,Profile_2,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,B,46.078431372549,4,-3,,1,0,1,7,6,Brazil,brazil,Portuguese
+887,Profile_2,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,B,51.9607843137255,7,-1,,1,0,1,8,10,Brazil,brazil,Portuguese
+888,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,B,52.9411764705882,13,4,,1,1,1,9,3,Brazil,brazil,Portuguese
+889,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,B,42.156862745098,6,-1,,1,1,1,6,2,Brazil,brazil,Portuguese
+890,Profile_2,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,B,48.0392156862745,6,-1,,1,1,1,7,8,Brazil,brazil,Portuguese
+891,Profile_1,UAE,Female,Year 9,Shola,C,45.0980392156862,13,2,,1,0,1,11,10,UAE,uae,English
+892,Profile_1,UAE,Female,Year 9,Shola,C,33.3333333333333,12,1,,1,0,1,11,9,UAE,uae,English
+893,Profile_2,UAE,Female,Year 8,Millennium,A,70.5882352941176,5,-2,,0,0,0,7,7,UAE,uae,English
+894,Profile_1,UAE,Female,Year 8,Millennium,A,70.5882352941176,11,3,,0,0,0,8,7,UAE,uae,English
+898,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,C,52.9411764705882,8,1,,1,1,1,7,13,Brazil,brazil,Portuguese
+899,Profile_1,Brazil,Male,Year 7,CEPI de AplicaÃ§Ã£o,C,44.1176470588235,5,-8,,1,0,1,13,10,Brazil,brazil,Portuguese
+900,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,C,52.9411764705882,12,4,,1,1,1,8,5,Brazil,brazil,Portuguese
+901,Profile_1,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,C,53.9215686274509,12,4,,0,0,1,8,8,Brazil,brazil,Portuguese
+902,Profile_1,UAE,Female,Year 8,Millennium,A,68.6274509803921,10,3,,0,0,0,7,8,UAE,uae,English
+903,Profile_1,UAE,Female,Year 8,Millennium,A,67.6470588235294,11,6,,0,0,0,5,6,UAE,uae,English
+904,Profile_2,Brazil,Female,Year 7,CEPI de AplicaÃ§Ã£o,C,52.9411764705882,8,-2,,1,1,1,10,8,Brazil,brazil,Portuguese
+905,Profile_1,UAE,Female,Year 8,Millennium,A,62.7450980392156,8,-2,,0,0,0,10,8,UAE,uae,English
+907,Profile_1,UAE,Female,Year 8,Millennium,A,74.5098039215686,3,-5,,0,0,0,8,8,UAE,uae,English
+908,Profile_1,UAE,Female,Year 7,Millennium,A,74.5098039215686,8,0,,0,0,0,8,10,UAE,uae,English
+909,Profile_1,UAE,Female,Year 7,Millennium,A,57.8431372549019,13,5,,0,0,0,8,11,UAE,uae,English
+910,Profile_1,UAE,Female,Year 7,Millennium,A,66.6666666666666,11,3,,0,0,0,8,12,UAE,uae,English
+912,Profile_1,UAE,Female,Year 8,Millennium,A,53.9215686274509,8,3,,0,0,0,5,10,UAE,uae,English
+913,Profile_1,UAE,Female,Year 8,Millennium,A,71.5686274509803,9,2,,0,0,0,7,7,UAE,uae,English
+915,Profile_2,UAE,Female,Year 7,Millennium,A,63.7254901960784,9,2,,0,0,0,7,8,UAE,uae,English
+917,Profile_1,UAE,Female,Year 7,Millennium,A,70.5882352941176,9,1,,0,0,0,8,7,UAE,uae,English
+927,Profile_1,UAE,Female,Year 7,Millennium,B,61.7647058823529,5,-3,,1,0,0,8,5,UAE,uae,English
+933,Profile_1,UAE,Female,Year 7,Millennium,B,61.7647058823529,14,0,,1,0,0,14,7,UAE,uae,English
+934,Profile_1,UAE,Female,Year 8,Millennium,B,74.5098039215686,11,4,,1,0,1,7,7,UAE,uae,English
+938,Profile_1,UAE,Female,Year 7,Millennium,B,55.8823529411764,14,3,,0,1,0,11,16,UAE,uae,English
+939,Profile_1,UAE,Female,Year 7,Millennium,B,57.8431372549019,10,2,,1,0,0,8,8,UAE,uae,English
+941,Profile_1,UAE,Female,Year 8,Millennium,B,70.5882352941176,15,2,,1,0,0,13,12,UAE,uae,English
+943,Profile_1,UAE,Female,Year 8,Millennium,B,67.6470588235294,13,1,,1,0,1,12,12,UAE,uae,English
+944,Profile_2,UAE,Female,Year 8,Millennium,B,71.5686274509803,15,1,,1,1,0,14,12,UAE,uae,English
+945,Profile_2,UAE,Female,Year 8,Millennium,B,76.4705882352941,14,3,,1,0,1,11,6,UAE,uae,English
+947,Profile_2,UAE,Female,Year 8,Millennium,B,69.6078431372549,10,2,,1,0,0,8,14,UAE,uae,English
+948,Profile_2,UAE,Female,Year 8,Millennium,B,69.6078431372549,9,4,,1,0,1,5,7,UAE,uae,English
+958,Profile_1,UAE,Female,Year 8,Millennium,B,74.5098039215686,15,2,,0,1,0,13,10,UAE,uae,English
+967,Profile_1,UAE,Female,Year 7,Millennium,C,46.078431372549,12,8,,1,0,1,4,11,UAE,uae,English
+972,Profile_1,UAE,Male,Year 7,Millennium,C,47.0588235294117,6,2,,1,0,1,4,12,UAE,uae,English
+976,Profile_1,UAE,Female,Year 7,Millennium,C,68.6274509803921,11,-2,,1,0,0,7,9,UAE,uae,English
+977,Profile_2,UAE,Female,Year 7,Millennium,C,54.9019607843137,11,-2,,1,1,0,13,13,UAE,uae,English
+979,Profile_1,UAE,Female,Year 7,Millennium,C,51.9607843137255,6,1,,1,1,0,5,9,UAE,uae,English
+983,Profile_1,UAE,Female,Year 8,Millennium,C,71.5686274509803,,,,1,0,0,11,13,UAE,uae,English
+984,Profile_2,UAE,Female,Year 8,Millennium,C,70.5882352941176,7,-1,,1,0,0,8,10,UAE,uae,English
+985,Profile_1,UAE,Female,Year 8,Millennium,C,67.6470588235294,7,-1,,1,0,1,8,11,UAE,uae,English
+986,Profile_1,UAE,Female,Year 8,Millennium,C,65.6862745098039,12,1,,1,1,1,11,10,UAE,uae,English
+987,Profile_1,UAE,Female,Year 8,Millennium,C,60.7843137254901,14,5,,1,0,1,9,13,UAE,uae,English
+989,Profile_1,UAE,Female,Year 8,Millennium,C,60.7843137254901,9,1,,0,0,0,8,10,UAE,uae,English
+990,Profile_1,UAE,Female,Year 8,Millennium,C,66.6666666666666,,,,1,0,0,10,9,UAE,uae,English
+991,Profile_1,UAE,Female,Year 8,Millennium,C,60.7843137254901,8,-3,,1,1,0,4,8,UAE,uae,English
+993,Profile_1,UAE,Female,Year 9,Cambridge,A,,10,1,,0,0,0,9,10,UAE,uae,English
+994,Profile_2,UAE,Female,Year 9,Cambridge,A,,9,1,,0,0,0,8,8,UAE,uae,English
+995,Profile_1,UAE,Female,Year 9,Cambridge,A,,4,-5,,0,0,0,9,8,UAE,uae,English
+998,Profile_2,UAE,Female,Year 9,Cambridge,A,59.8039215686274,5,,,0,0,0,,8,UAE,uae,English
+999,Profile_2,UAE,Male,Year 9,Cambridge,A,60.7843137254901,6,-3,,0,0,0,9,8,UAE,uae,English

@@ -1,0 +1,3 @@
+srl_profile,n_students,mean_within_consensus,mean_between_consensus,mean_consensus_separation,sd_consensus_separation,valid_bootstrap_iterations
+Profile_1,479,0.753398655759314,0.508702201468972,0.244696454290343,0.0283074802417273,500
+Profile_2,122,0.747487116152377,0.508702201468972,0.238784914683405,0.0545061875946081,500

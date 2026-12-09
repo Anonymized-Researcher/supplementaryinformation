@@ -1,0 +1,2913 @@
+############################
+# 0. Setup
+############################
+
+DATA_PATH <- "C:\\Users\\onurr\\Desktop\\LAK Paper Revised to Be Submitted to JLA\\merged.sav"
+OUT_DIR   <- dirname(DATA_PATH)
+
+TASK_MINUTES <- 45
+WINDOW_MINUTES <- 3
+N_WINDOWS <- as.integer(TASK_MINUTES / WINDOW_MINUTES)
+
+TASK_MS <- TASK_MINUTES * 60 * 1000
+WINDOW_MS <- WINDOW_MINUTES * 60 * 1000
+
+K_MIN <- 2
+K_MAX <- 6
+
+FORCE_K <- NA_integer_
+
+MIN_CLUSTER_PROP <- 0.03
+MIN_CLUSTER_ABS  <- 10
+
+BOOTSTRAP_B <- 100
+CI_BOOT_B <- 1000
+
+set.seed(202709)
+
+required_packages <- c(
+  "haven",
+  "data.table",
+  "cluster",
+  "nnet",
+  "mclust"
+)
+
+install_if_missing <- function(pkg) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkg, dependencies = TRUE)
+  }
+}
+
+invisible(lapply(required_packages, install_if_missing))
+
+library(haven)
+library(data.table)
+library(cluster)
+library(nnet)
+library(mclust)
+
+############################
+# Helper functions
+############################
+
+safe_write <- function(x, filename, max_print_rows = 30, max_print_cols = 12) {
+  out_path <- file.path(OUT_DIR, filename)
+  
+  if (is.null(x)) {
+    x_dt <- data.table()
+  } else {
+    x_dt <- as.data.table(x)
+  }
+  
+  tryCatch({
+    data.table::fwrite(x_dt, out_path)
+    
+    message("\n============================================================")
+    message("Saved: ", out_path)
+    message("Rows: ", nrow(x_dt), " | Columns: ", ncol(x_dt))
+    message("Preview:")
+    
+    if (nrow(x_dt) == 0 || ncol(x_dt) == 0) {
+      print(x_dt)
+    } else {
+      print(
+        x_dt[
+          1:min(.N, max_print_rows),
+          1:min(ncol(x_dt), max_print_cols),
+          with = FALSE
+        ]
+      )
+      if (nrow(x_dt) > max_print_rows) {
+        message("... output truncated in console. Full results saved in CSV.")
+      }
+    }
+    
+    message("============================================================\n")
+  }, error = function(e) {
+    message("Could not save ", filename, ": ", e$message)
+  })
+}
+
+analysis_log <- data.table(
+  step = character(),
+  message = character()
+)
+
+add_log <- function(step, message) {
+  analysis_log <<- rbind(
+    analysis_log,
+    data.table(step = step, message = message),
+    fill = TRUE
+  )
+  message("[", step, "] ", message)
+}
+
+clean_string <- function(x) {
+  x <- as.character(x)
+  x[is.na(x)] <- ""
+  trimws(x)
+}
+
+numify <- function(x) {
+  suppressWarnings(as.numeric(x))
+}
+
+first_nonmissing_char <- function(x) {
+  x <- as.character(x)
+  x <- x[!is.na(x) & x != ""]
+  if (length(x) == 0) return(NA_character_)
+  x[1]
+}
+
+first_numeric <- function(x) {
+  x <- suppressWarnings(as.numeric(x))
+  x <- x[!is.na(x)]
+  if (length(x) == 0) return(NA_real_)
+  x[1]
+}
+
+cross_join_dt <- function(x, y) {
+  x2 <- copy(x)
+  y2 <- copy(y)
+  
+  x2[, temp_cross_id := 1L]
+  y2[, temp_cross_id := 1L]
+  
+  out <- merge(
+    x2,
+    y2,
+    by = "temp_cross_id",
+    allow.cartesian = TRUE
+  )
+  
+  out[, temp_cross_id := NULL]
+  out
+}
+
+winsorize_vec <- function(x, probs = c(0.01, 0.99)) {
+  x <- suppressWarnings(as.numeric(x))
+  if (all(is.na(x))) return(x)
+  
+  qs <- quantile(x, probs = probs, na.rm = TRUE, names = FALSE)
+  pmin(pmax(x, qs[1]), qs[2])
+}
+
+scale_safe <- function(mat) {
+  mat <- apply(mat, 2, function(z) suppressWarnings(as.numeric(z)))
+  
+  sds <- apply(mat, 2, sd, na.rm = TRUE)
+  means <- colMeans(mat, na.rm = TRUE)
+  
+  sds[is.na(sds) | sds == 0] <- 1
+  
+  out <- sweep(sweep(mat, 2, means, "-"), 2, sds, "/")
+  out[is.na(out)] <- 0
+  out
+}
+
+make_ngrams <- function(x, n = 2) {
+  x <- as.character(x)
+  if (length(x) < n) return(character(0))
+  
+  sapply(
+    seq_len(length(x) - n + 1),
+    function(i) paste(x[i:(i + n - 1)], collapse = " -> ")
+  )
+}
+
+dtw_mv <- function(A, B) {
+  n <- nrow(A)
+  m <- nrow(B)
+  
+  D <- matrix(Inf, n + 1, m + 1)
+  D[1, 1] <- 0
+  
+  for (i in seq_len(n)) {
+    for (j in seq_len(m)) {
+      cost <- sqrt(sum((A[i, ] - B[j, ])^2))
+      D[i + 1, j + 1] <- cost + min(D[i, j + 1], D[i + 1, j], D[i, j])
+    }
+  }
+  
+  D[n + 1, m + 1]
+}
+
+compute_multivariate_dtw_dist <- function(X_scaled, n_time, n_process, ids, label = "dtw") {
+  n_students <- nrow(X_scaled)
+  
+  array_from_row <- function(row_vec) {
+    matrix(row_vec, nrow = n_time, ncol = n_process, byrow = TRUE)
+  }
+  
+  series_list <- vector("list", n_students)
+  
+  for (i in seq_len(n_students)) {
+    series_list[[i]] <- array_from_row(X_scaled[i, ])
+  }
+  
+  dist_vec <- numeric(n_students * (n_students - 1) / 2)
+  counter <- 1L
+  
+  message("[", label, "] Pairwise DTW computation started.")
+  pb <- txtProgressBar(min = 0, max = n_students - 1, style = 3)
+  
+  for (i in 1:(n_students - 1)) {
+    for (j in (i + 1):n_students) {
+      dist_vec[counter] <- dtw_mv(series_list[[i]], series_list[[j]])
+      counter <- counter + 1L
+    }
+    setTxtProgressBar(pb, i)
+  }
+  
+  close(pb)
+  message("[", label, "] Pairwise DTW computation completed.")
+  
+  structure(
+    dist_vec,
+    Size = n_students,
+    Diag = FALSE,
+    Upper = FALSE,
+    Labels = ids,
+    method = label,
+    class = "dist"
+  )
+}
+
+make_window_features <- function(events_input, process_vector, students, windows, window_ms) {
+  ew <- cross_join_dt(
+    events_input[, .(event_id, user_id_clean, srl_process, start_clip, end_clip)],
+    windows
+  )
+  
+  ew[, overlap_ms := pmax(0, pmin(end_clip, window_end) - pmax(start_clip, window_start))]
+  ew <- ew[overlap_ms > 0]
+  
+  wl <- ew[, .(
+    active_duration_ms = sum(overlap_ms, na.rm = TRUE),
+    event_count = .N
+  ), by = .(user_id_clean, window_id, srl_process)]
+  
+  full_grid <- CJ(
+    user_id_clean = students,
+    window_id = windows$window_id,
+    srl_process = process_vector
+  )
+  
+  wl <- merge(
+    full_grid,
+    wl,
+    by = c("user_id_clean", "window_id", "srl_process"),
+    all.x = TRUE
+  )
+  
+  wl[is.na(active_duration_ms), active_duration_ms := 0]
+  wl[is.na(event_count), event_count := 0]
+  wl[, prop_active_time := active_duration_ms / window_ms]
+  wl[, prop_active_time := pmin(prop_active_time, 1)]
+  wl[, feature_name := paste0("w", sprintf("%02d", window_id), "_", srl_process)]
+  
+  wide <- dcast(
+    wl,
+    user_id_clean ~ feature_name,
+    value.var = "prop_active_time",
+    fill = 0
+  )
+  
+  feature_matrix_names <- outer(
+    paste0("w", sprintf("%02d", windows$window_id), "_"),
+    process_vector,
+    paste0
+  )
+  
+  expected_feature_cols <- as.vector(t(feature_matrix_names))
+  feature_cols_local <- expected_feature_cols[expected_feature_cols %in% names(wide)]
+  
+  setcolorder(wide, c("user_id_clean", feature_cols_local))
+  
+  list(
+    long = wl,
+    wide = wide,
+    feature_cols = feature_cols_local
+  )
+}
+
+binom_ci <- function(x, n, conf.level = 0.95) {
+  if (is.na(x) || is.na(n) || n <= 0) {
+    return(c(lower = NA_real_, upper = NA_real_))
+  }
+  
+  out <- stats::binom.test(x, n, conf.level = conf.level)$conf.int
+  c(lower = out[1], upper = out[2])
+}
+
+cramers_v <- function(tab) {
+  tab <- as.matrix(tab)
+  chi <- suppressWarnings(stats::chisq.test(tab, correct = FALSE)$statistic)
+  n <- sum(tab)
+  r <- nrow(tab)
+  k <- ncol(tab)
+  
+  if (n == 0 || min(r, k) <= 1) return(NA_real_)
+  
+  as.numeric(sqrt(chi / (n * (min(r - 1, k - 1)))))
+}
+
+cohen_d_two_groups <- function(x, g) {
+  dat <- data.table(x = as.numeric(x), g = as.factor(g))
+  dat <- dat[!is.na(x) & !is.na(g)]
+  
+  lev <- levels(dat$g)
+  
+  if (length(lev) != 2) return(NA_real_)
+  
+  x1 <- dat[g == lev[1], x]
+  x2 <- dat[g == lev[2], x]
+  
+  n1 <- length(x1)
+  n2 <- length(x2)
+  
+  if (n1 < 2 || n2 < 2) return(NA_real_)
+  
+  s1 <- stats::var(x1)
+  s2 <- stats::var(x2)
+  
+  sp <- sqrt(((n1 - 1) * s1 + (n2 - 1) * s2) / (n1 + n2 - 2))
+  
+  if (sp == 0 || is.na(sp)) return(NA_real_)
+  
+  as.numeric((mean(x1) - mean(x2)) / sp)
+}
+
+bootstrap_mean_diff_d <- function(x, g, B = 1000, conf.level = 0.95) {
+  dat <- data.table(x = as.numeric(x), g = as.factor(g))
+  dat <- dat[!is.na(x) & !is.na(g)]
+  
+  lev <- levels(dat$g)
+  
+  if (length(lev) != 2) {
+    return(data.table(
+      mean_diff = NA_real_,
+      mean_diff_ci_lower = NA_real_,
+      mean_diff_ci_upper = NA_real_,
+      cohen_d = NA_real_,
+      d_ci_lower = NA_real_,
+      d_ci_upper = NA_real_
+    ))
+  }
+  
+  x1 <- dat[g == lev[1], x]
+  x2 <- dat[g == lev[2], x]
+  
+  n1 <- length(x1)
+  n2 <- length(x2)
+  
+  obs_diff <- mean(x1, na.rm = TRUE) - mean(x2, na.rm = TRUE)
+  obs_d <- cohen_d_two_groups(dat$x, dat$g)
+  
+  boot_diff <- numeric(B)
+  boot_d <- numeric(B)
+  
+  for (b in seq_len(B)) {
+    bx1 <- sample(x1, n1, replace = TRUE)
+    bx2 <- sample(x2, n2, replace = TRUE)
+    
+    boot_diff[b] <- mean(bx1, na.rm = TRUE) - mean(bx2, na.rm = TRUE)
+    
+    boot_d[b] <- cohen_d_two_groups(
+      c(bx1, bx2),
+      factor(c(rep(lev[1], n1), rep(lev[2], n2)), levels = lev)
+    )
+  }
+  
+  alpha <- (1 - conf.level) / 2
+  
+  data.table(
+    mean_diff = obs_diff,
+    mean_diff_ci_lower = as.numeric(stats::quantile(boot_diff, alpha, na.rm = TRUE)),
+    mean_diff_ci_upper = as.numeric(stats::quantile(boot_diff, 1 - alpha, na.rm = TRUE)),
+    cohen_d = obs_d,
+    d_ci_lower = as.numeric(stats::quantile(boot_d, alpha, na.rm = TRUE)),
+    d_ci_upper = as.numeric(stats::quantile(boot_d, 1 - alpha, na.rm = TRUE))
+  )
+}
+
+bootstrap_classification_metrics <- function(truth, pred, B = 1000, conf.level = 0.95) {
+  truth <- as.factor(truth)
+  pred <- factor(pred, levels = levels(truth))
+  
+  n <- length(truth)
+  levs <- levels(truth)
+  
+  metric_once <- function(idx) {
+    t <- truth[idx]
+    p <- pred[idx]
+    
+    per_class_tmp <- rbindlist(lapply(levs, function(lvl) {
+      tp <- sum(t == lvl & p == lvl)
+      fp <- sum(t != lvl & p == lvl)
+      fn <- sum(t == lvl & p != lvl)
+      
+      precision <- ifelse((tp + fp) == 0, NA_real_, tp / (tp + fp))
+      recall <- ifelse((tp + fn) == 0, NA_real_, tp / (tp + fn))
+      f1 <- ifelse(
+        is.na(precision) | is.na(recall) | (precision + recall) == 0,
+        NA_real_,
+        2 * precision * recall / (precision + recall)
+      )
+      
+      data.table(
+        metric = c(
+          paste0("precision_", lvl),
+          paste0("recall_", lvl),
+          paste0("f1_", lvl)
+        ),
+        value = c(precision, recall, f1)
+      )
+    }))
+    
+    overall <- data.table(
+      metric = c("accuracy", "balanced_accuracy", "macro_f1"),
+      value = c(
+        mean(p == t),
+        mean(per_class_tmp[grepl("^recall_", metric)]$value, na.rm = TRUE),
+        mean(per_class_tmp[grepl("^f1_", metric)]$value, na.rm = TRUE)
+      )
+    )
+    
+    rbind(overall, per_class_tmp, fill = TRUE)
+  }
+  
+  obs <- metric_once(seq_len(n))
+  
+  boot <- rbindlist(lapply(seq_len(B), function(b) {
+    idx <- sample(seq_len(n), n, replace = TRUE)
+    tmp <- metric_once(idx)
+    tmp[, iteration := b]
+    tmp
+  }), fill = TRUE)
+  
+  alpha <- (1 - conf.level) / 2
+  
+  ci <- boot[, .(
+    ci_lower = as.numeric(stats::quantile(value, alpha, na.rm = TRUE)),
+    ci_upper = as.numeric(stats::quantile(value, 1 - alpha, na.rm = TRUE))
+  ), by = metric]
+  
+  out <- merge(obs, ci, by = "metric", all.x = TRUE)
+  setnames(out, "value", "estimate")
+  
+  out[]
+}
+
+best_label_alignment <- function(reference, target) {
+  reference <- as.character(reference)
+  target <- as.character(target)
+  
+  ref_levels <- sort(unique(reference))
+  target_levels <- sort(unique(target))
+  
+  if (length(ref_levels) == 2 && length(target_levels) == 2) {
+    map1 <- setNames(ref_levels, target_levels)
+    aligned1 <- unname(map1[target])
+    acc1 <- mean(aligned1 == reference, na.rm = TRUE)
+    
+    map2 <- setNames(rev(ref_levels), target_levels)
+    aligned2 <- unname(map2[target])
+    acc2 <- mean(aligned2 == reference, na.rm = TRUE)
+    
+    if (acc1 >= acc2) {
+      return(list(aligned = aligned1, accuracy = acc1, mapping = map1))
+    } else {
+      return(list(aligned = aligned2, accuracy = acc2, mapping = map2))
+    }
+  }
+  
+  tab <- table(target, reference)
+  mapping <- sapply(rownames(tab), function(tl) colnames(tab)[which.max(tab[tl, ])])
+  aligned <- unname(mapping[target])
+  accuracy <- mean(aligned == reference, na.rm = TRUE)
+  
+  list(aligned = aligned, accuracy = accuracy, mapping = mapping)
+}
+
+############################
+# 1. Load Data
+############################
+
+if (!file.exists(DATA_PATH)) {
+  stop("Data file not found: ", DATA_PATH)
+}
+
+raw_df <- haven::read_sav(DATA_PATH)
+raw_df <- haven::zap_labels(raw_df)
+dt <- as.data.table(raw_df)
+
+add_log("load_data", paste0("Rows loaded: ", nrow(dt), "; Columns loaded: ", ncol(dt)))
+
+all_names <- names(dt)
+lower_names <- tolower(all_names)
+
+column_names_table <- data.table(
+  column_number = seq_along(all_names),
+  column_name = all_names
+)
+
+safe_write(column_names_table, "00_column_names.csv")
+
+required_cols <- c(
+  "user_id",
+  "process_starttime",
+  "process_endtime",
+  "period_milliseconds",
+  "session_start",
+  "session_end"
+)
+
+missing_required <- required_cols[!required_cols %in% lower_names]
+
+if (length(missing_required) > 0) {
+  stop("Missing required columns: ", paste(missing_required, collapse = ", "))
+}
+
+get_col <- function(x) {
+  all_names[match(x, lower_names)]
+}
+
+USER_COL   <- get_col("user_id")
+START_COL  <- get_col("process_starttime")
+END_COL    <- get_col("process_endtime")
+PERIOD_COL <- get_col("period_milliseconds")
+SESS_START <- get_col("session_start")
+SESS_END   <- get_col("session_end")
+
+PROCESS_LABEL_COL <- if ("process_label" %in% lower_names) get_col("process_label") else NA_character_
+PROCESS_LABEL2_COL <- if ("process_label2" %in% lower_names) get_col("process_label2") else NA_character_
+
+COUNTRY_COL <- if ("country" %in% lower_names) get_col("country") else NA_character_
+
+gender_candidates <- grep("^gender$|sex", lower_names)
+GENDER_COL <- if (length(gender_candidates) > 0) all_names[gender_candidates[1]] else NA_character_
+
+grade_candidates <- grep("^grade$|grade_level|year_level", lower_names)
+GRADE_COL <- if (length(grade_candidates) > 0) all_names[grade_candidates[1]] else NA_character_
+
+school_candidates <- grep("school", lower_names)
+SCHOOL_COL <- if (length(school_candidates) > 0) all_names[school_candidates[1]] else NA_character_
+
+detected_columns <- data.table(
+  role = c(
+    "USER_COL",
+    "START_COL",
+    "END_COL",
+    "PERIOD_COL",
+    "SESS_START",
+    "SESS_END",
+    "PROCESS_LABEL_COL",
+    "PROCESS_LABEL2_COL",
+    "COUNTRY_COL",
+    "GENDER_COL",
+    "GRADE_COL",
+    "SCHOOL_COL"
+  ),
+  detected_column = c(
+    USER_COL,
+    START_COL,
+    END_COL,
+    PERIOD_COL,
+    SESS_START,
+    SESS_END,
+    PROCESS_LABEL_COL,
+    PROCESS_LABEL2_COL,
+    COUNTRY_COL,
+    GENDER_COL,
+    GRADE_COL,
+    SCHOOL_COL
+  )
+)
+
+safe_write(detected_columns, "00_detected_columns.csv")
+
+############################
+# 2. Process Mapping
+############################
+
+dt[, process_label_clean := if (!is.na(PROCESS_LABEL_COL)) clean_string(get(PROCESS_LABEL_COL)) else ""]
+dt[, process_label2_clean := if (!is.na(PROCESS_LABEL2_COL)) clean_string(get(PROCESS_LABEL2_COL)) else ""]
+
+dt[, process_label_upper := toupper(process_label_clean)]
+dt[, process_label2_upper := toupper(process_label2_clean)]
+
+dt[, process_code_compact := gsub("[^A-Z0-9]", "", process_label_upper)]
+dt[, process_code2_compact := gsub("[^A-Z0-9]", "", process_label2_upper)]
+
+dt[, srl_process := NA_character_]
+
+dt[
+  process_label2_upper %in% c("STANDARDS") |
+    grepl("^SASBTS", process_code_compact) |
+    grepl("^SASBTS", process_code2_compact),
+  srl_process := "Standards"
+]
+
+dt[
+  process_label2_upper %in% c("SEARCHING") |
+    grepl("^OS", process_code_compact) |
+    grepl("^OS", process_code2_compact),
+  srl_process := "Searching"
+]
+
+dt[
+  process_label2_upper %in% c("STR") |
+    grepl("^CSTR", process_code_compact) |
+    grepl("^CSTR", process_code2_compact),
+  srl_process := "Surveying_Task_Requirement"
+]
+
+dt[
+  process_label2_upper %in% c("MTC") |
+    grepl("^CMTC", process_code_compact) |
+    grepl("^CMTC", process_code2_compact),
+  srl_process := "Monitoring_Time_Constraints"
+]
+
+dt[
+  process_label2_upper %in% c("MONITORING") |
+    grepl("^OM", process_code_compact) |
+    grepl("^OM", process_code2_compact),
+  srl_process := "Monitoring_Text_Annotations"
+]
+
+dt[
+  process_label2_upper %in% c("SAR") |
+    grepl("^CSAR", process_code_compact) |
+    grepl("^CSAR", process_code2_compact),
+  srl_process := "Surveying_Available_Resources"
+]
+
+dt[
+  process_label2_upper %in% c("WRITING") |
+    grepl("^OA", process_code_compact) |
+    grepl("^OR", process_code_compact) |
+    grepl("^OT", process_code_compact) |
+    grepl("^OA", process_code2_compact) |
+    grepl("^OR", process_code2_compact) |
+    grepl("^OT", process_code2_compact),
+  srl_process := "Writing_Related_Operations"
+]
+
+dt[
+  process_label2_upper %in% c("MTR", "NOT_RECOGNIZED", "") |
+    process_label_upper %in% c("MTR", "NOT_RECOGNIZED", ""),
+  srl_process := NA_character_
+]
+
+mapping_summary <- dt[, .N, by = .(process_label_clean, process_label2_clean, srl_process)]
+mapping_summary <- mapping_summary[order(-N)]
+
+safe_write(mapping_summary, "01_process_mapping_summary.csv")
+
+events_all <- dt[!is.na(srl_process)]
+
+add_log("process_mapping", paste0("Mapped SRL/process events retained: ", nrow(events_all)))
+add_log("process_mapping", paste0("Students with mapped events: ", uniqueN(events_all[[USER_COL]])))
+
+############################
+# 3. Temporal Cleaning
+############################
+
+events_all[, user_id_clean := as.character(get(USER_COL))]
+events_all[, start_time := numify(get(START_COL))]
+events_all[, end_time := numify(get(END_COL))]
+events_all[, raw_duration := numify(get(PERIOD_COL))]
+events_all[, session_start_time := numify(get(SESS_START))]
+events_all[, session_end_time := numify(get(SESS_END))]
+
+events_all <- events_all[
+  !is.na(user_id_clean) &
+    !is.na(start_time) &
+    !is.na(end_time) &
+    !is.na(session_start_time)
+]
+
+events_all[, start_rel := start_time - session_start_time]
+events_all[, end_rel := end_time - session_start_time]
+
+events_all[, start_clip := pmax(0, pmin(start_rel, TASK_MS))]
+events_all[, end_clip := pmax(0, pmin(end_rel, TASK_MS))]
+events_all[, duration_clip := end_clip - start_clip]
+
+events_all[, temporal_valid := TRUE]
+events_all[is.na(duration_clip) | duration_clip < 0, temporal_valid := FALSE]
+events_all[start_rel > TASK_MS | end_rel < 0, temporal_valid := FALSE]
+events_all[!is.na(raw_duration) & raw_duration < 0, temporal_valid := FALSE]
+events_all[!is.na(raw_duration) & raw_duration > TASK_MS, temporal_valid := FALSE]
+
+event_quality <- data.table(
+  total_mapped_events = nrow(events_all),
+  valid_temporal_events = events_all[temporal_valid == TRUE, .N],
+  invalid_temporal_events = events_all[temporal_valid == FALSE, .N],
+  unique_students_total = uniqueN(events_all$user_id_clean),
+  unique_students_valid = uniqueN(events_all[temporal_valid == TRUE]$user_id_clean)
+)
+
+safe_write(event_quality, "02_event_quality_summary.csv")
+
+events_valid_all <- events_all[temporal_valid == TRUE]
+events_valid_all[duration_clip < 0, duration_clip := 0]
+
+regulatory_processes <- c(
+  "Standards",
+  "Searching",
+  "Surveying_Task_Requirement",
+  "Monitoring_Time_Constraints",
+  "Monitoring_Text_Annotations",
+  "Surveying_Available_Resources"
+)
+
+descriptor_processes <- c(
+  regulatory_processes,
+  "Writing_Related_Operations"
+)
+
+events_valid_reg <- events_valid_all[srl_process %in% regulatory_processes]
+
+process_summary_all <- events_valid_all[, .(
+  event_count = .N,
+  total_duration_ms = sum(duration_clip, na.rm = TRUE),
+  mean_duration_ms = mean(duration_clip, na.rm = TRUE),
+  median_duration_ms = median(duration_clip, na.rm = TRUE),
+  unique_students = uniqueN(user_id_clean),
+  included_in_clustering = unique(srl_process) %in% regulatory_processes
+), by = srl_process][order(srl_process)]
+
+process_summary_reg <- events_valid_reg[, .(
+  event_count = .N,
+  total_duration_ms = sum(duration_clip, na.rm = TRUE),
+  mean_duration_ms = mean(duration_clip, na.rm = TRUE),
+  median_duration_ms = median(duration_clip, na.rm = TRUE),
+  unique_students = uniqueN(user_id_clean)
+), by = srl_process][order(srl_process)]
+
+safe_write(process_summary_all, "03_srl_process_summary_all_including_writing_descriptor.csv")
+safe_write(process_summary_reg, "03b_regulatory_process_summary_used_for_clustering.csv")
+
+############################
+# 4. Window-Based Temporal Features
+############################
+
+add_log("window_features", "Constructing 3-minute temporal windows.")
+
+windows <- data.table(
+  window_id = seq_len(N_WINDOWS),
+  window_start = seq(0, TASK_MS - WINDOW_MS, by = WINDOW_MS),
+  window_end = seq(WINDOW_MS, TASK_MS, by = WINDOW_MS)
+)
+
+events_valid_all[, event_id := .I]
+events_valid_reg[, event_id := .I]
+
+students <- unique(events_valid_all$user_id_clean)
+
+wf_reg <- make_window_features(
+  events_input = events_valid_reg,
+  process_vector = regulatory_processes,
+  students = students,
+  windows = windows,
+  window_ms = WINDOW_MS
+)
+
+window_long_reg <- wf_reg$long
+temporal_wide_reg <- wf_reg$wide
+feature_cols_reg <- wf_reg$feature_cols
+
+safe_write(window_long_reg, "04_regulatory_temporal_features_long.csv")
+safe_write(temporal_wide_reg, "05_regulatory_temporal_features_wide.csv")
+
+wf_all <- make_window_features(
+  events_input = events_valid_all,
+  process_vector = descriptor_processes,
+  students = students,
+  windows = windows,
+  window_ms = WINDOW_MS
+)
+
+window_long_all <- wf_all$long
+temporal_wide_all <- wf_all$wide
+feature_cols_all <- wf_all$feature_cols
+
+safe_write(window_long_all, "04b_all_process_temporal_features_long_including_writing.csv")
+safe_write(temporal_wide_all, "05b_all_process_temporal_features_wide_including_writing.csv")
+
+############################
+# 5. Dominant Regulatory Sequences
+############################
+
+add_log("dominant_sequences", "Creating dominant regulatory SRL process sequence for each learner.")
+
+dominant_seq_reg <- window_long_reg[
+  ,
+  .SD[which.max(prop_active_time)],
+  by = .(user_id_clean, window_id)
+][
+  ,
+  .(
+    user_id_clean,
+    window_id,
+    dominant_process = ifelse(prop_active_time > 0, srl_process, "Inactive"),
+    dominant_value = prop_active_time
+  )
+]
+
+safe_write(dominant_seq_reg, "06_regulatory_dominant_process_sequences.csv")
+
+############################
+# 6. Regulatory-Only DTW Distance
+############################
+
+add_log("dtw", "Computing regulatory-only multivariate DTW distance matrix.")
+
+X <- as.matrix(temporal_wide_reg[, ..feature_cols_reg])
+
+for (cc in seq_len(ncol(X))) {
+  X[, cc] <- winsorize_vec(X[, cc], probs = c(0.01, 0.99))
+}
+
+X_scaled <- scale_safe(X)
+
+n_students <- nrow(X_scaled)
+n_process <- length(regulatory_processes)
+n_time <- N_WINDOWS
+
+dtw_dist <- compute_multivariate_dtw_dist(
+  X_scaled = X_scaled,
+  n_time = n_time,
+  n_process = n_process,
+  ids = temporal_wide_reg$user_id_clean,
+  label = "regulatory_only_multivariate_dtw"
+)
+
+dtw_matrix <- as.matrix(dtw_dist)
+dtw_matrix_out <- as.data.table(dtw_matrix)
+dtw_matrix_out[, user_id_clean := temporal_wide_reg$user_id_clean]
+setcolorder(dtw_matrix_out, "user_id_clean")
+
+safe_write(dtw_matrix_out, "07_regulatory_dtw_distance_matrix.csv", max_print_rows = 8, max_print_cols = 8)
+
+############################
+# 7. Cluster Selection with PAM
+############################
+
+add_log("cluster_selection", "Testing PAM cluster solutions on regulatory-only DTW distances.")
+
+MIN_CLUSTER_SIZE <- max(MIN_CLUSTER_ABS, floor(MIN_CLUSTER_PROP * n_students))
+
+cluster_metrics <- data.table()
+pam_fits <- list()
+
+for (k in K_MIN:K_MAX) {
+  pam_fit <- tryCatch({
+    cluster::pam(dtw_dist, k = k, diss = TRUE)
+  }, error = function(e) {
+    add_log("pam_error", paste0("k=", k, ": ", e$message))
+    NULL
+  })
+  
+  if (!is.null(pam_fit)) {
+    cl <- pam_fit$clustering
+    sil <- pam_fit$silinfo$avg.width
+    sizes <- table(cl)
+    
+    pam_fits[[as.character(k)]] <- pam_fit
+    
+    cluster_metrics <- rbind(
+      cluster_metrics,
+      data.table(
+        k = k,
+        method = "PAM_DTW_RegulatoryOnly",
+        mean_silhouette = sil,
+        min_cluster_size = min(sizes),
+        max_cluster_size = max(sizes),
+        acceptable_min_size = min(sizes) >= MIN_CLUSTER_SIZE,
+        cluster_sizes = paste(as.integer(sizes), collapse = ";")
+      ),
+      fill = TRUE
+    )
+  }
+}
+
+safe_write(cluster_metrics, "08_regulatory_cluster_selection_metrics.csv")
+
+if (!is.na(FORCE_K)) {
+  best_k <- FORCE_K
+  add_log("cluster_selection", paste0("FORCE_K used. Selected k = ", best_k))
+} else {
+  acceptable <- cluster_metrics[acceptable_min_size == TRUE]
+  
+  if (nrow(acceptable) > 0) {
+    best_k <- acceptable[which.max(mean_silhouette), k]
+    add_log(
+      "cluster_selection",
+      paste0("Selected k = ", best_k, " using silhouette among solutions with min cluster size >= ", MIN_CLUSTER_SIZE)
+    )
+  } else {
+    best_k <- cluster_metrics[
+      order(-min_cluster_size, -mean_silhouette)
+    ][1, k]
+    
+    add_log(
+      "cluster_selection",
+      paste0("No solution met min cluster size threshold. Selected k = ", best_k, " by largest minimum cluster size.")
+    )
+  }
+}
+
+best_pam <- pam_fits[[as.character(best_k)]]
+
+if (is.null(best_pam)) {
+  stop("Selected PAM fit is NULL. Check cluster_metrics.")
+}
+
+cluster_assignment <- data.table(
+  user_id_clean = as.character(temporal_wide_reg$user_id_clean),
+  srl_profile = paste0("Profile_", best_pam$clustering)
+)
+
+profile_counts <- cluster_assignment[, .N, by = srl_profile][order(srl_profile)]
+
+safe_write(cluster_assignment, "09_regulatory_srl_profile_assignments.csv")
+safe_write(profile_counts, "09b_regulatory_srl_profile_counts.csv")
+
+############################
+# 8. Cluster Stability
+############################
+
+add_log("stability", paste0("Running bootstrap cluster stability with B = ", BOOTSTRAP_B))
+
+original_labels <- cluster_assignment$srl_profile
+bootstrap_results <- data.table()
+
+if (n_students >= 20) {
+  full_dtw_matrix <- as.matrix(dtw_dist)
+  
+  for (b in seq_len(BOOTSTRAP_B)) {
+    idx <- sample(seq_len(n_students), size = n_students, replace = TRUE)
+    unique_idx <- unique(idx)
+    
+    if (length(unique_idx) > best_k + 2) {
+      sub_dist <- as.dist(full_dtw_matrix[unique_idx, unique_idx])
+      
+      sub_fit <- tryCatch({
+        cluster::pam(sub_dist, k = best_k, diss = TRUE)
+      }, error = function(e) NULL)
+      
+      if (!is.null(sub_fit)) {
+        sub_cl <- sub_fit$clustering
+        orig_sub <- as.integer(factor(original_labels[unique_idx]))
+        
+        ari <- tryCatch({
+          mclust::adjustedRandIndex(orig_sub, sub_cl)
+        }, error = function(e) NA_real_)
+        
+        bootstrap_results <- rbind(
+          bootstrap_results,
+          data.table(iteration = b, adjusted_rand_index = ari),
+          fill = TRUE
+        )
+      }
+    }
+  }
+}
+
+if (nrow(bootstrap_results) > 0) {
+  bootstrap_summary <- bootstrap_results[, .(
+    mean_ari = mean(adjusted_rand_index, na.rm = TRUE),
+    sd_ari = sd(adjusted_rand_index, na.rm = TRUE),
+    ci_lower = as.numeric(stats::quantile(adjusted_rand_index, 0.025, na.rm = TRUE)),
+    ci_upper = as.numeric(stats::quantile(adjusted_rand_index, 0.975, na.rm = TRUE)),
+    min_ari = min(adjusted_rand_index, na.rm = TRUE),
+    max_ari = max(adjusted_rand_index, na.rm = TRUE),
+    valid_iterations = sum(!is.na(adjusted_rand_index))
+  )]
+} else {
+  bootstrap_summary <- data.table(
+    mean_ari = NA_real_,
+    sd_ari = NA_real_,
+    ci_lower = NA_real_,
+    ci_upper = NA_real_,
+    min_ari = NA_real_,
+    max_ari = NA_real_,
+    valid_iterations = 0
+  )
+}
+
+safe_write(bootstrap_results, "10_regulatory_bootstrap_cluster_stability.csv")
+safe_write(bootstrap_summary, "10b_regulatory_bootstrap_cluster_stability_summary.csv")
+
+############################
+# 9. Profile Centroids and Descriptors
+############################
+
+add_log("profile_centroids", "Computing regulatory profile centroids and writing descriptors.")
+
+window_profile_reg <- merge(
+  window_long_reg,
+  cluster_assignment,
+  by = "user_id_clean",
+  all.x = TRUE
+)
+
+profile_centroids_reg <- window_profile_reg[, .(
+  mean_prop_active_time = mean(prop_active_time, na.rm = TRUE),
+  sd_prop_active_time = sd(prop_active_time, na.rm = TRUE),
+  n_students = uniqueN(user_id_clean)
+), by = .(srl_profile, window_id, srl_process)][order(srl_profile, window_id, srl_process)]
+
+safe_write(profile_centroids_reg, "11_regulatory_profile_centroids.csv")
+
+window_profile_all <- merge(
+  window_long_all,
+  cluster_assignment,
+  by = "user_id_clean",
+  all.x = TRUE
+)
+
+profile_process_totals_all <- window_profile_all[
+  ,
+  .(
+    total_active_time_ms = sum(active_duration_ms, na.rm = TRUE),
+    total_events = sum(event_count, na.rm = TRUE)
+  ),
+  by = .(srl_profile, user_id_clean, srl_process)
+][
+  ,
+  .(
+    mean_total_active_time_ms = mean(total_active_time_ms, na.rm = TRUE),
+    sd_total_active_time_ms = sd(total_active_time_ms, na.rm = TRUE),
+    mean_total_events = mean(total_events, na.rm = TRUE),
+    sd_total_events = sd(total_events, na.rm = TRUE),
+    n_students = uniqueN(user_id_clean),
+    included_in_clustering = unique(srl_process) %in% regulatory_processes
+  ),
+  by = .(srl_profile, srl_process)
+][order(srl_profile, srl_process)]
+
+safe_write(profile_process_totals_all, "12_profile_process_totals_all_with_writing_descriptor.csv")
+
+writing_descriptors_by_profile <- profile_process_totals_all[
+  srl_process == "Writing_Related_Operations"
+]
+
+safe_write(writing_descriptors_by_profile, "12b_writing_descriptors_by_regulatory_profile.csv")
+
+############################
+# 10. Sequence Motifs
+############################
+
+add_log("sequence_motifs", "Extracting profile-specific regulatory sequence motifs.")
+
+seq_dt <- merge(
+  dominant_seq_reg,
+  cluster_assignment,
+  by = "user_id_clean",
+  all.x = TRUE
+)
+
+motif_results <- data.table()
+
+for (ng in c(2, 3)) {
+  user_sequences <- seq_dt[
+    order(window_id),
+    .(sequence = list(dominant_process)),
+    by = .(user_id_clean, srl_profile)
+  ]
+  
+  user_sequences[, motifs := lapply(sequence, make_ngrams, n = ng)]
+  
+  motif_long <- user_sequences[
+    ,
+    .(motif = unlist(motifs)),
+    by = .(user_id_clean, srl_profile)
+  ]
+  
+  if (nrow(motif_long) > 0) {
+    motif_counts <- motif_long[, .(
+      learner_count = uniqueN(user_id_clean)
+    ), by = .(srl_profile, motif)]
+    
+    profile_ns <- user_sequences[, .(
+      profile_n = uniqueN(user_id_clean)
+    ), by = srl_profile]
+    
+    motif_counts <- merge(motif_counts, profile_ns, by = "srl_profile", all.x = TRUE)
+    motif_counts[, support := learner_count / profile_n]
+    motif_counts[, ngram := ng]
+    
+    motif_results <- rbind(motif_results, motif_counts, fill = TRUE)
+  }
+}
+
+motif_results <- motif_results[order(srl_profile, ngram, -support)]
+
+top_motifs <- motif_results[
+  ,
+  head(.SD, 10),
+  by = .(srl_profile, ngram)
+]
+
+motif_results_active_only <- motif_results[
+  !grepl("Inactive", motif)
+]
+
+top_motifs_active_only <- motif_results_active_only[
+  ,
+  head(.SD, 10),
+  by = .(srl_profile, ngram)
+]
+
+motif_support_ci <- copy(motif_results_active_only)
+
+if (nrow(motif_support_ci) > 0) {
+  motif_support_ci[, c("ci_lower", "ci_upper") := {
+    ci <- binom_ci(learner_count, profile_n)
+    .(ci["lower"], ci["upper"])
+  }, by = .(srl_profile, motif, ngram)]
+}
+
+top_motif_support_ci <- motif_support_ci[
+  ngram == 2,
+  head(.SD[order(-support)], 10),
+  by = srl_profile
+]
+
+safe_write(motif_results, "13_regulatory_sequence_motifs_all.csv")
+safe_write(top_motifs, "14_regulatory_sequence_motifs_top10.csv")
+safe_write(motif_results_active_only, "13b_regulatory_sequence_motifs_active_only.csv")
+safe_write(top_motifs_active_only, "14b_regulatory_sequence_motifs_active_only_top10.csv")
+safe_write(motif_support_ci, "14c_motif_support_with_95ci_all_active_only.csv")
+safe_write(top_motif_support_ci, "14d_top_two_step_motif_support_with_95ci.csv")
+
+############################
+# 11. Transition Matrices
+############################
+
+add_log("transition_matrices", "Computing profile-specific transition matrices.")
+
+seq_ordered <- seq_dt[order(user_id_clean, window_id)]
+seq_ordered[, next_process := shift(dominant_process, type = "lead"), by = user_id_clean]
+seq_ordered[, next_profile := shift(srl_profile, type = "lead"), by = user_id_clean]
+
+transitions <- seq_ordered[
+  !is.na(next_process) & srl_profile == next_profile,
+  .N,
+  by = .(srl_profile, from = dominant_process, to = next_process)
+]
+
+transitions[, total_from := sum(N), by = .(srl_profile, from)]
+transitions[, transition_probability := N / total_from]
+transitions <- transitions[order(srl_profile, from, -transition_probability)]
+
+transitions_active_only <- transitions[
+  from != "Inactive" & to != "Inactive"
+]
+
+transition_ci <- copy(transitions_active_only)
+
+if (nrow(transition_ci) > 0) {
+  transition_ci[, c("ci_lower", "ci_upper") := {
+    ci <- binom_ci(N, total_from)
+    .(ci["lower"], ci["upper"])
+  }, by = .(srl_profile, from, to)]
+}
+
+top_transition_ci <- transition_ci[
+  ,
+  head(.SD[order(-transition_probability)], 10),
+  by = srl_profile
+]
+
+# Transition lift relative to destination base rate
+transition_lift <- copy(transitions_active_only)
+
+if (nrow(transition_lift) > 0) {
+  to_base <- transition_lift[
+    ,
+    .(to_count_profile = sum(N)),
+    by = .(srl_profile, to)
+  ]
+  
+  total_active_transitions_profile <- transition_lift[
+    ,
+    .(total_active_transitions = sum(N)),
+    by = srl_profile
+  ]
+  
+  to_base <- merge(to_base, total_active_transitions_profile, by = "srl_profile", all.x = TRUE)
+  to_base[, to_base_rate := to_count_profile / total_active_transitions]
+  
+  transition_lift <- merge(
+    transition_lift,
+    to_base[, .(srl_profile, to, to_base_rate)],
+    by = c("srl_profile", "to"),
+    all.x = TRUE
+  )
+  
+  transition_lift[, lift_over_destination_base_rate := transition_probability / to_base_rate]
+  transition_lift <- transition_lift[order(srl_profile, -lift_over_destination_base_rate)]
+  
+  top_transition_lift <- transition_lift[
+    N >= 10,
+    head(.SD[order(-lift_over_destination_base_rate)], 10),
+    by = srl_profile
+  ]
+} else {
+  top_transition_lift <- data.table()
+}
+
+safe_write(transitions, "15_regulatory_transition_matrix_all.csv")
+safe_write(transitions_active_only, "15b_regulatory_transition_matrix_active_only.csv")
+safe_write(transition_ci, "15c_transition_probabilities_with_95ci_active_only.csv")
+safe_write(top_transition_ci, "15d_top_transition_probabilities_with_95ci.csv")
+safe_write(transition_lift, "15e_transition_lift_active_only.csv")
+safe_write(top_transition_lift, "15f_top_transition_lift_active_only.csv")
+
+############################
+# 12. Supervised Profile Recoverability
+############################
+
+add_log("classification", "Running supervised profile recoverability analysis.")
+
+classification_data <- merge(
+  temporal_wide_reg,
+  cluster_assignment,
+  by = "user_id_clean",
+  all.x = TRUE
+)
+
+classification_data[, srl_profile := as.factor(srl_profile)]
+
+stratified_split <- function(y, p = 0.70) {
+  train_idx <- integer(0)
+  
+  for (lvl in levels(y)) {
+    idx <- which(y == lvl)
+    n_train <- max(1, floor(length(idx) * p))
+    train_idx <- c(train_idx, sample(idx, n_train))
+  }
+  
+  sort(unique(train_idx))
+}
+
+set.seed(202709)
+train_idx <- stratified_split(classification_data$srl_profile, p = 0.70)
+train_dat <- classification_data[train_idx]
+test_dat <- classification_data[-train_idx]
+
+classification_metrics <- data.table()
+classification_metric_ci <- data.table()
+conf_dt <- data.table()
+per_class <- data.table()
+classification_prediction_output <- data.table()
+
+if (nrow(test_dat) > 0 && length(unique(train_dat$srl_profile)) >= 2) {
+  form_class <- as.formula(
+    paste("srl_profile ~", paste(feature_cols_reg, collapse = " + "))
+  )
+  
+  multinom_model <- tryCatch({
+    nnet::multinom(form_class, data = train_dat, trace = FALSE, maxit = 1000)
+  }, error = function(e) {
+    add_log("classification_error", e$message)
+    NULL
+  })
+  
+  if (!is.null(multinom_model)) {
+    pred <- predict(multinom_model, newdata = test_dat)
+    truth <- test_dat$srl_profile
+    
+    conf <- table(truth, pred)
+    conf_dt <- as.data.table(as.table(conf))
+    names(conf_dt) <- c("truth", "prediction", "n")
+    
+    levels_all <- levels(classification_data$srl_profile)
+    
+    per_class <- rbindlist(lapply(levels_all, function(lvl) {
+      tp <- sum(truth == lvl & pred == lvl)
+      fp <- sum(truth != lvl & pred == lvl)
+      fn <- sum(truth == lvl & pred != lvl)
+      
+      precision <- ifelse((tp + fp) == 0, NA_real_, tp / (tp + fp))
+      recall <- ifelse((tp + fn) == 0, NA_real_, tp / (tp + fn))
+      f1 <- ifelse(
+        is.na(precision) | is.na(recall) | (precision + recall) == 0,
+        NA_real_,
+        2 * precision * recall / (precision + recall)
+      )
+      
+      data.table(
+        srl_profile = lvl,
+        precision = precision,
+        recall = recall,
+        f1 = f1
+      )
+    }))
+    
+    classification_metrics <- data.table(
+      accuracy = mean(pred == truth),
+      balanced_accuracy = mean(per_class$recall, na.rm = TRUE),
+      macro_f1 = mean(per_class$f1, na.rm = TRUE),
+      n_train = nrow(train_dat),
+      n_test = nrow(test_dat)
+    )
+    
+    classification_prediction_output <- data.table(
+      user_id_clean = test_dat$user_id_clean,
+      truth = as.character(truth),
+      prediction = as.character(pred),
+      correct = as.character(truth) == as.character(pred)
+    )
+    
+    classification_metric_ci <- bootstrap_classification_metrics(
+      truth = truth,
+      pred = pred,
+      B = CI_BOOT_B,
+      conf.level = 0.95
+    )
+  }
+}
+
+safe_write(conf_dt, "16_regulatory_classification_confusion_matrix.csv")
+safe_write(per_class, "17_regulatory_classification_per_profile_metrics.csv")
+safe_write(classification_metrics, "18_regulatory_classification_overall_metrics.csv")
+safe_write(classification_prediction_output, "18b_classification_test_predictions.csv")
+safe_write(classification_metric_ci, "18c_classification_metrics_with_bootstrap_95ci.csv")
+
+############################
+# 13. Profile-Level Demographic and Scaffold Descriptors
+############################
+
+add_log("profile_descriptors", "Computing profile-level demographic and scaffold descriptors.")
+
+optional_cols <- c(
+  COUNTRY_COL,
+  GENDER_COL,
+  GRADE_COL,
+  SCHOOL_COL,
+  "Group",
+  "scaffold_1_received",
+  "scaffold_2_received",
+  "scaffold_3_received",
+  "ISDIMUgrade",
+  "Posttaskscore",
+  "learned",
+  "previous_participation",
+  "Pretaskscore",
+  "Totalscore"
+)
+
+optional_cols <- optional_cols[!is.na(optional_cols)]
+optional_cols <- optional_cols[optional_cols %in% names(dt)]
+
+covar_cols <- unique(c(USER_COL, optional_cols))
+
+student_descriptors_raw <- copy(dt[, ..covar_cols])
+names(student_descriptors_raw)[names(student_descriptors_raw) == USER_COL] <- "user_id_clean"
+student_descriptors_raw[, user_id_clean := as.character(user_id_clean)]
+
+student_descriptors_char <- copy(student_descriptors_raw)
+
+for (cc in setdiff(names(student_descriptors_char), "user_id_clean")) {
+  student_descriptors_char[, (cc) := as.character(get(cc))]
+}
+
+student_descriptors <- student_descriptors_char[
+  ,
+  lapply(.SD, first_nonmissing_char),
+  by = user_id_clean
+]
+
+numeric_possible <- c(
+  "ISDIMUgrade",
+  "Posttaskscore",
+  "learned",
+  "previous_participation",
+  "scaffold_1_received",
+  "scaffold_2_received",
+  "scaffold_3_received",
+  "Pretaskscore",
+  "Totalscore"
+)
+
+for (cc in numeric_possible) {
+  if (cc %in% names(student_descriptors_raw)) {
+    tmp_num <- student_descriptors_raw[
+      ,
+      .(value = first_numeric(get(cc))),
+      by = user_id_clean
+    ]
+    
+    setnames(tmp_num, "value", cc)
+    
+    if (cc %in% names(student_descriptors)) {
+      student_descriptors[, (cc) := NULL]
+    }
+    
+    student_descriptors <- merge(
+      student_descriptors,
+      tmp_num,
+      by = "user_id_clean",
+      all.x = TRUE
+    )
+  }
+}
+
+profile_descriptor_dataset <- merge(
+  cluster_assignment,
+  student_descriptors,
+  by = "user_id_clean",
+  all.x = TRUE
+)
+
+safe_write(profile_descriptor_dataset, "19_regulatory_profile_descriptor_dataset.csv")
+
+categorical_vars <- c("Country", "gender", "grade_level", "School", "Group")
+categorical_vars <- categorical_vars[categorical_vars %in% names(profile_descriptor_dataset)]
+
+cat_summary <- data.table()
+
+for (v in categorical_vars) {
+  tmp <- profile_descriptor_dataset[
+    ,
+    .N,
+    by = .(srl_profile, category = get(v))
+  ]
+  
+  tmp[, variable := v]
+  tmp[, profile_total := sum(N), by = srl_profile]
+  tmp[, proportion := N / profile_total]
+  
+  setcolorder(tmp, c("variable", "srl_profile", "category", "N", "profile_total", "proportion"))
+  
+  cat_summary <- rbind(cat_summary, tmp, fill = TRUE)
+}
+
+safe_write(cat_summary, "20_regulatory_profile_categorical_descriptors.csv")
+
+numeric_vars <- numeric_possible[numeric_possible %in% names(profile_descriptor_dataset)]
+
+num_summary <- data.table()
+
+for (v in numeric_vars) {
+  tmp <- profile_descriptor_dataset[
+    ,
+    .(
+      n_nonmissing = sum(!is.na(get(v))),
+      mean = mean(get(v), na.rm = TRUE),
+      sd = sd(get(v), na.rm = TRUE),
+      min = suppressWarnings(min(get(v), na.rm = TRUE)),
+      max = suppressWarnings(max(get(v), na.rm = TRUE))
+    ),
+    by = srl_profile
+  ]
+  
+  tmp[, variable := v]
+  setcolorder(tmp, c("variable", "srl_profile", "n_nonmissing", "mean", "sd", "min", "max"))
+  
+  num_summary <- rbind(num_summary, tmp, fill = TRUE)
+}
+
+safe_write(num_summary, "21_regulatory_profile_numeric_descriptors.csv")
+
+############################
+# 14. Writing Effect Sizes
+############################
+
+add_log("writing_effects", "Computing writing-related between-profile differences and effect sizes.")
+
+writing_user <- window_profile_all[
+  srl_process == "Writing_Related_Operations",
+  .(
+    writing_duration_ms = sum(active_duration_ms, na.rm = TRUE),
+    writing_events = sum(event_count, na.rm = TRUE)
+  ),
+  by = .(user_id_clean, srl_profile)
+]
+
+writing_summary_by_profile <- writing_user[, .(
+  n = .N,
+  mean_writing_duration_ms = mean(writing_duration_ms, na.rm = TRUE),
+  sd_writing_duration_ms = sd(writing_duration_ms, na.rm = TRUE),
+  mean_writing_events = mean(writing_events, na.rm = TRUE),
+  sd_writing_events = sd(writing_events, na.rm = TRUE)
+), by = srl_profile]
+
+writing_duration_effect <- bootstrap_mean_diff_d(
+  x = writing_user$writing_duration_ms,
+  g = writing_user$srl_profile,
+  B = CI_BOOT_B
+)
+
+writing_duration_effect[, outcome := "writing_duration_ms"]
+
+writing_events_effect <- bootstrap_mean_diff_d(
+  x = writing_user$writing_events,
+  g = writing_user$srl_profile,
+  B = CI_BOOT_B
+)
+
+writing_events_effect[, outcome := "writing_events"]
+
+writing_effects <- rbind(writing_duration_effect, writing_events_effect, fill = TRUE)
+setcolorder(writing_effects, c("outcome", setdiff(names(writing_effects), "outcome")))
+
+safe_write(writing_user, "22_writing_user_level_by_profile.csv")
+safe_write(writing_summary_by_profile, "22b_writing_summary_by_profile.csv")
+safe_write(writing_effects, "22c_writing_between_profile_effects_95ci.csv")
+
+############################
+# 15. Country, Language, and Context Checks
+############################
+
+add_log("context_checks", "Checking profile distributions by country and task language.")
+
+country_var <- NA_character_
+
+possible_country_vars <- c("Country", "country", COUNTRY_COL)
+possible_country_vars <- possible_country_vars[!is.na(possible_country_vars)]
+possible_country_vars <- possible_country_vars[possible_country_vars %in% names(profile_descriptor_dataset)]
+
+if (length(possible_country_vars) > 0) {
+  country_var <- possible_country_vars[1]
+}
+
+context_profile_dataset <- copy(profile_descriptor_dataset)
+
+if (!is.na(country_var)) {
+  context_profile_dataset[, country_clean := as.character(get(country_var))]
+} else {
+  context_profile_dataset[, country_clean := NA_character_]
+}
+
+context_profile_dataset[, country_lower := tolower(country_clean)]
+
+context_profile_dataset[, task_language := fifelse(
+  grepl("china", country_lower), "Simplified Chinese",
+  fifelse(
+    grepl("brazil", country_lower), "Portuguese",
+    fifelse(
+      grepl("australia|india|uae|united arab", country_lower), "English",
+      NA_character_
+    )
+  )
+)]
+
+country_profile_table <- context_profile_dataset[
+  !is.na(country_clean) & country_clean != "",
+  .N,
+  by = .(country_clean, srl_profile)
+]
+
+country_profile_table[, country_total := sum(N), by = country_clean]
+country_profile_table[, profile_within_country_prop := N / country_total]
+
+language_profile_table <- context_profile_dataset[
+  !is.na(task_language),
+  .N,
+  by = .(task_language, srl_profile)
+]
+
+language_profile_table[, language_total := sum(N), by = task_language]
+language_profile_table[, profile_within_language_prop := N / language_total]
+
+country_assoc <- data.table()
+language_assoc <- data.table()
+
+if (nrow(country_profile_table) > 0) {
+  tab_country <- table(context_profile_dataset$country_clean, context_profile_dataset$srl_profile)
+  
+  chi_country <- suppressWarnings(stats::chisq.test(
+    tab_country,
+    simulate.p.value = TRUE,
+    B = 10000
+  ))
+  
+  country_assoc <- data.table(
+    variable = "country",
+    chi_square = unname(chi_country$statistic),
+    df = NA_real_,
+    p_value = chi_country$p.value,
+    cramers_v = cramers_v(tab_country),
+    n = sum(tab_country)
+  )
+}
+
+if (nrow(language_profile_table) > 0) {
+  tab_language <- table(context_profile_dataset$task_language, context_profile_dataset$srl_profile)
+  
+  chi_language <- suppressWarnings(stats::chisq.test(
+    tab_language,
+    simulate.p.value = TRUE,
+    B = 10000
+  ))
+  
+  language_assoc <- data.table(
+    variable = "task_language",
+    chi_square = unname(chi_language$statistic),
+    df = NA_real_,
+    p_value = chi_language$p.value,
+    cramers_v = cramers_v(tab_language),
+    n = sum(tab_language)
+  )
+}
+
+safe_write(context_profile_dataset, "23_context_profile_dataset_country_language.csv")
+safe_write(country_profile_table, "23b_profile_distribution_by_country.csv")
+safe_write(language_profile_table, "23c_profile_distribution_by_task_language.csv")
+safe_write(rbind(country_assoc, language_assoc, fill = TRUE), "23d_country_language_profile_associations.csv")
+
+############################
+# 16. Scaffold Exposure Checks
+############################
+
+add_log("scaffold_checks", "Checking scaffold exposure by profile.")
+
+scaffold_cols <- c("scaffold_1_received", "scaffold_2_received", "scaffold_3_received")
+scaffold_cols <- scaffold_cols[scaffold_cols %in% names(profile_descriptor_dataset)]
+
+scaffold_profile_dataset <- copy(profile_descriptor_dataset)
+
+if (length(scaffold_cols) > 0) {
+  for (cc in scaffold_cols) {
+    scaffold_profile_dataset[, (cc) := suppressWarnings(as.numeric(get(cc)))]
+  }
+  
+  scaffold_profile_dataset[, total_scaffolds_received := rowSums(.SD, na.rm = TRUE), .SDcols = scaffold_cols]
+  scaffold_profile_dataset[, any_scaffold_received := as.integer(total_scaffolds_received > 0)]
+  
+  scaffold_summary_by_profile <- scaffold_profile_dataset[, .(
+    n = .N,
+    mean_total_scaffolds = mean(total_scaffolds_received, na.rm = TRUE),
+    sd_total_scaffolds = sd(total_scaffolds_received, na.rm = TRUE),
+    prop_any_scaffold = mean(any_scaffold_received, na.rm = TRUE)
+  ), by = srl_profile]
+  
+  scaffold_count_effect <- bootstrap_mean_diff_d(
+    x = scaffold_profile_dataset$total_scaffolds_received,
+    g = scaffold_profile_dataset$srl_profile,
+    B = CI_BOOT_B
+  )
+  
+  scaffold_count_effect[, outcome := "total_scaffolds_received"]
+  setcolorder(scaffold_count_effect, c("outcome", setdiff(names(scaffold_count_effect), "outcome")))
+  
+  tab_any_scaffold <- table(scaffold_profile_dataset$any_scaffold_received, scaffold_profile_dataset$srl_profile)
+  
+  chi_any_scaffold <- suppressWarnings(stats::chisq.test(
+    tab_any_scaffold,
+    simulate.p.value = TRUE,
+    B = 10000
+  ))
+  
+  scaffold_any_assoc <- data.table(
+    variable = "any_scaffold_received",
+    chi_square = unname(chi_any_scaffold$statistic),
+    df = NA_real_,
+    p_value = chi_any_scaffold$p.value,
+    cramers_v = cramers_v(tab_any_scaffold),
+    n = sum(tab_any_scaffold)
+  )
+} else {
+  scaffold_summary_by_profile <- data.table()
+  scaffold_count_effect <- data.table()
+  scaffold_any_assoc <- data.table()
+}
+
+safe_write(scaffold_profile_dataset, "24_scaffold_profile_dataset.csv")
+safe_write(scaffold_summary_by_profile, "24b_scaffold_summary_by_profile.csv")
+safe_write(scaffold_count_effect, "24c_scaffold_count_effect_95ci.csv")
+safe_write(scaffold_any_assoc, "24d_scaffold_any_association.csv")
+
+############################
+# 17. Aggregate-Only Baseline Analysis
+############################
+
+add_log("aggregate_baseline", "Running aggregate-only baseline analyses.")
+
+reg_user_agg <- window_profile_reg[
+  ,
+  .(
+    total_active_time_ms = sum(active_duration_ms, na.rm = TRUE),
+    total_events = sum(event_count, na.rm = TRUE),
+    mean_prop_active_time = mean(prop_active_time, na.rm = TRUE)
+  ),
+  by = .(user_id_clean, srl_process)
+]
+
+reg_duration_wide <- dcast(
+  reg_user_agg,
+  user_id_clean ~ paste0("duration_", srl_process),
+  value.var = "total_active_time_ms",
+  fill = 0
+)
+
+reg_events_wide <- dcast(
+  reg_user_agg,
+  user_id_clean ~ paste0("events_", srl_process),
+  value.var = "total_events",
+  fill = 0
+)
+
+aggregate_features <- merge(reg_duration_wide, reg_events_wide, by = "user_id_clean", all = TRUE)
+aggregate_features <- merge(aggregate_features, cluster_assignment, by = "user_id_clean", all.x = TRUE)
+
+agg_feature_cols <- setdiff(names(aggregate_features), c("user_id_clean", "srl_profile"))
+
+X_agg <- as.matrix(aggregate_features[, ..agg_feature_cols])
+
+for (cc in seq_len(ncol(X_agg))) {
+  X_agg[, cc] <- winsorize_vec(X_agg[, cc], probs = c(0.01, 0.99))
+}
+
+X_agg_scaled <- scale_safe(X_agg)
+
+agg_dist <- dist(X_agg_scaled, method = "euclidean")
+agg_pam_k2 <- cluster::pam(agg_dist, k = 2, diss = TRUE)
+
+aggregate_cluster_assignment <- data.table(
+  user_id_clean = aggregate_features$user_id_clean,
+  aggregate_profile = paste0("Aggregate_Profile_", agg_pam_k2$clustering),
+  temporal_profile = aggregate_features$srl_profile
+)
+
+agg_corrected_ari <- mclust::adjustedRandIndex(
+  aggregate_cluster_assignment$temporal_profile,
+  aggregate_cluster_assignment$aggregate_profile
+)
+
+agg_align <- best_label_alignment(
+  reference = aggregate_cluster_assignment$temporal_profile,
+  target = aggregate_cluster_assignment$aggregate_profile
+)
+
+aggregate_cluster_assignment[, aggregate_profile_aligned_one_to_one := agg_align$aligned]
+
+aggregate_contingency <- as.data.table(
+  as.table(table(
+    temporal_profile = aggregate_cluster_assignment$temporal_profile,
+    aggregate_profile = aggregate_cluster_assignment$aggregate_profile
+  ))
+)
+
+names(aggregate_contingency) <- c("temporal_profile", "aggregate_profile", "n")
+
+aggregate_baseline_cluster_summary <- data.table(
+  comparison = "aggregate_only_PAM_k2_vs_temporal_DTW_profiles",
+  adjusted_rand_index = agg_corrected_ari,
+  raw_agreement_after_one_to_one_alignment = agg_align$accuracy,
+  aggregate_pam_silhouette = agg_pam_k2$silinfo$avg.width,
+  aggregate_cluster_sizes = paste(as.integer(table(agg_pam_k2$clustering)), collapse = ";"),
+  n = nrow(aggregate_cluster_assignment)
+)
+
+aggregate_classification_data <- copy(aggregate_features)
+aggregate_classification_data[, srl_profile := as.factor(srl_profile)]
+
+set.seed(202709)
+agg_train_idx <- stratified_split(aggregate_classification_data$srl_profile, p = 0.70)
+agg_train <- aggregate_classification_data[agg_train_idx]
+agg_test <- aggregate_classification_data[-agg_train_idx]
+
+aggregate_classification_metrics_ci <- data.table()
+aggregate_classification_predictions <- data.table()
+aggregate_conf_dt <- data.table()
+
+if (nrow(agg_test) > 0 && length(unique(agg_train$srl_profile)) >= 2) {
+  form_agg <- as.formula(
+    paste("srl_profile ~", paste(agg_feature_cols, collapse = " + "))
+  )
+  
+  agg_model <- tryCatch({
+    nnet::multinom(form_agg, data = agg_train, trace = FALSE, maxit = 1000)
+  }, error = function(e) {
+    add_log("aggregate_classification_error", e$message)
+    NULL
+  })
+  
+  if (!is.null(agg_model)) {
+    agg_pred <- predict(agg_model, newdata = agg_test)
+    agg_truth <- agg_test$srl_profile
+    
+    aggregate_classification_predictions <- data.table(
+      user_id_clean = agg_test$user_id_clean,
+      truth = as.character(agg_truth),
+      prediction = as.character(agg_pred),
+      correct = as.character(agg_truth) == as.character(agg_pred)
+    )
+    
+    aggregate_conf <- table(agg_truth, agg_pred)
+    aggregate_conf_dt <- as.data.table(as.table(aggregate_conf))
+    names(aggregate_conf_dt) <- c("truth", "prediction", "n")
+    
+    aggregate_classification_metrics_ci <- bootstrap_classification_metrics(
+      truth = agg_truth,
+      pred = agg_pred,
+      B = CI_BOOT_B,
+      conf.level = 0.95
+    )
+  }
+}
+
+safe_write(aggregate_features, "25_aggregate_regulatory_features.csv")
+safe_write(aggregate_cluster_assignment, "25b_aggregate_cluster_assignment_vs_temporal.csv")
+safe_write(aggregate_contingency, "25c_aggregate_temporal_contingency.csv")
+safe_write(aggregate_baseline_cluster_summary, "25d_aggregate_baseline_cluster_summary.csv")
+safe_write(aggregate_classification_predictions, "25e_aggregate_classification_predictions.csv")
+safe_write(aggregate_conf_dt, "25f_aggregate_classification_confusion_matrix.csv")
+safe_write(aggregate_classification_metrics_ci, "25g_aggregate_classification_metrics_95ci.csv")
+
+############################
+# 18. Sensitivity Analyses Across Window Lengths
+############################
+
+add_log("sensitivity", "Running regulatory-only sensitivity analyses for 2- and 5-minute windows.")
+
+run_window_solution_with_assignments <- function(window_minutes_alt) {
+  window_ms_alt <- window_minutes_alt * 60 * 1000
+  n_windows_alt <- floor(TASK_MS / window_ms_alt)
+  
+  if (n_windows_alt < 3) return(NULL)
+  
+  windows_alt <- data.table(
+    window_id = seq_len(n_windows_alt),
+    window_start = seq(0, by = window_ms_alt, length.out = n_windows_alt),
+    window_end = seq(window_ms_alt, by = window_ms_alt, length.out = n_windows_alt)
+  )
+  
+  wf_alt <- make_window_features(
+    events_input = events_valid_reg,
+    process_vector = regulatory_processes,
+    students = students,
+    windows = windows_alt,
+    window_ms = window_ms_alt
+  )
+  
+  wide_alt <- wf_alt$wide
+  feat_alt <- wf_alt$feature_cols
+  
+  X_alt <- as.matrix(wide_alt[, ..feat_alt])
+  
+  for (cc in seq_len(ncol(X_alt))) {
+    X_alt[, cc] <- winsorize_vec(X_alt[, cc], probs = c(0.01, 0.99))
+  }
+  
+  X_alt <- scale_safe(X_alt)
+  
+  d_alt <- compute_multivariate_dtw_dist(
+    X_scaled = X_alt,
+    n_time = n_windows_alt,
+    n_process = length(regulatory_processes),
+    ids = wide_alt$user_id_clean,
+    label = paste0("sensitivity_", window_minutes_alt, "min_regulatory_dtw")
+  )
+  
+  metrics_alt <- data.table()
+  fits_alt <- list()
+  
+  for (k in K_MIN:K_MAX) {
+    pam_alt <- tryCatch({
+      cluster::pam(d_alt, k = k, diss = TRUE)
+    }, error = function(e) NULL)
+    
+    if (!is.null(pam_alt)) {
+      sizes_alt <- table(pam_alt$clustering)
+      fits_alt[[as.character(k)]] <- pam_alt
+      
+      metrics_alt <- rbind(
+        metrics_alt,
+        data.table(
+          window_minutes = window_minutes_alt,
+          k = k,
+          method = "PAM_DTW_RegulatoryOnly",
+          mean_silhouette = pam_alt$silinfo$avg.width,
+          min_cluster_size = min(sizes_alt),
+          max_cluster_size = max(sizes_alt),
+          acceptable_min_size = min(sizes_alt) >= MIN_CLUSTER_SIZE,
+          cluster_sizes = paste(as.integer(sizes_alt), collapse = ";")
+        ),
+        fill = TRUE
+      )
+    }
+  }
+  
+  acceptable_alt <- metrics_alt[acceptable_min_size == TRUE]
+  
+  if (nrow(acceptable_alt) > 0) {
+    best_k_alt <- acceptable_alt[which.max(mean_silhouette), k]
+  } else {
+    best_k_alt <- metrics_alt[order(-min_cluster_size, -mean_silhouette)][1, k]
+  }
+  
+  best_fit_alt <- fits_alt[[as.character(best_k_alt)]]
+  
+  assignment_alt <- data.table(
+    user_id_clean = as.character(wide_alt$user_id_clean),
+    window_minutes = window_minutes_alt,
+    selected_k = best_k_alt,
+    alt_profile = paste0("Profile_", best_fit_alt$clustering)
+  )
+  
+  list(
+    metrics = metrics_alt,
+    assignments = assignment_alt,
+    window_long = wf_alt$long,
+    wide = wide_alt,
+    feature_cols = feat_alt
+  )
+}
+
+sens2_full <- run_window_solution_with_assignments(2)
+sens5_full <- run_window_solution_with_assignments(5)
+
+sensitivity_results <- rbind(
+  sens2_full$metrics,
+  data.table(
+    window_minutes = 3,
+    k = cluster_metrics$k,
+    method = cluster_metrics$method,
+    mean_silhouette = cluster_metrics$mean_silhouette,
+    min_cluster_size = cluster_metrics$min_cluster_size,
+    max_cluster_size = cluster_metrics$max_cluster_size,
+    acceptable_min_size = cluster_metrics$acceptable_min_size,
+    cluster_sizes = cluster_metrics$cluster_sizes
+  ),
+  sens5_full$metrics,
+  fill = TRUE
+)
+
+safe_write(sensitivity_results, "26_sensitivity_window_size_cluster_metrics.csv")
+
+sens_assignments <- rbind(
+  sens2_full$assignments,
+  data.table(
+    user_id_clean = cluster_assignment$user_id_clean,
+    window_minutes = 3,
+    selected_k = best_k,
+    alt_profile = cluster_assignment$srl_profile
+  ),
+  sens5_full$assignments,
+  fill = TRUE
+)
+
+primary_assign <- copy(cluster_assignment)
+setnames(primary_assign, "srl_profile", "primary_profile")
+
+sensitivity_agreement <- data.table()
+
+for (wm in c(2, 5)) {
+  tmp <- merge(
+    sens_assignments[window_minutes == wm],
+    primary_assign,
+    by = "user_id_clean",
+    all.x = TRUE
+  )
+  
+  ari_tmp <- mclust::adjustedRandIndex(
+    tmp$primary_profile,
+    tmp$alt_profile
+  )
+  
+  align_tmp <- best_label_alignment(
+    reference = tmp$primary_profile,
+    target = tmp$alt_profile
+  )
+  
+  tmp[, alt_profile_aligned_one_to_one := align_tmp$aligned]
+  
+  contingency_tmp <- as.data.table(
+    as.table(table(
+      primary_profile = tmp$primary_profile,
+      alt_profile = tmp$alt_profile
+    ))
+  )
+  
+  names(contingency_tmp) <- c("primary_profile", "alt_profile", "n")
+  contingency_tmp[, comparison := paste0(wm, "min_vs_3min")]
+  
+  sensitivity_agreement <- rbind(
+    sensitivity_agreement,
+    data.table(
+      comparison = paste0(wm, "min_vs_3min"),
+      adjusted_rand_index = ari_tmp,
+      raw_agreement_after_one_to_one_alignment = align_tmp$accuracy,
+      n = nrow(tmp)
+    ),
+    fill = TRUE
+  )
+  
+  safe_write(tmp, paste0("26b_sensitivity_assignment_alignment_", wm, "min_vs_3min.csv"))
+  safe_write(contingency_tmp, paste0("26c_sensitivity_contingency_", wm, "min_vs_3min.csv"))
+}
+
+safe_write(sensitivity_agreement, "26d_sensitivity_assignment_agreement.csv")
+
+
+############################################################
+# 19. Window-Length Trajectory Stability
+############################################################
+
+add_log(
+  "window_shape_stability",
+  "Comparing regulatory trajectories across window lengths."
+)
+
+install_if_missing("ggplot2")
+library(ggplot2)
+
+############################################################
+# 19.1 Align Window-Length Profiles
+############################################################
+
+get_window_alignment <- function(
+    assignments,
+    reference_assignments
+) {
+  
+  tmp <- merge(
+    assignments,
+    reference_assignments,
+    by = "user_id_clean"
+  )
+  
+  alignment <- best_label_alignment(
+    reference = tmp$srl_profile,
+    target = tmp$alt_profile
+  )
+  
+  data.table(
+    alt_profile = names(alignment$mapping),
+    aligned_profile = unname(
+      alignment$mapping
+    )
+  )
+}
+
+alignment_2 <- get_window_alignment(
+  sens2_full$assignments,
+  cluster_assignment
+)
+
+alignment_5 <- get_window_alignment(
+  sens5_full$assignments,
+  cluster_assignment
+)
+
+############################################################
+# 19.2 Construct Profile Centroids
+############################################################
+
+build_centroids_from_solution <- function(
+    wf_long,
+    assignments,
+    window_minutes,
+    alignment
+) {
+  
+  tmp <- merge(
+    wf_long,
+    assignments[
+      ,
+      .(
+        user_id_clean,
+        alt_profile
+      )
+    ],
+    by = "user_id_clean"
+  )
+  
+  cent <- tmp[
+    ,
+    .(
+      mean_prop_active_time = mean(
+        prop_active_time,
+        na.rm = TRUE
+      ),
+      n_students = uniqueN(user_id_clean)
+    ),
+    by = .(
+      alt_profile,
+      window_id,
+      srl_process
+    )
+  ]
+  
+  cent <- merge(
+    cent,
+    alignment,
+    by = "alt_profile",
+    all.x = TRUE
+  )
+  
+  cent[
+    ,
+    window_minutes := window_minutes
+  ]
+  
+  cent[
+    ,
+    time_minutes :=
+      (window_id - 0.5) * window_minutes
+  ]
+  
+  cent[]
+}
+
+############################################################
+# 19.3 Two-Minute Centroids
+############################################################
+
+cent_2 <- build_centroids_from_solution(
+  wf_long = sens2_full$window_long,
+  assignments = sens2_full$assignments,
+  window_minutes = 2,
+  alignment = alignment_2
+)
+
+############################################################
+# 19.4 Three-Minute Centroids
+############################################################
+
+cent_3 <- copy(
+  profile_centroids_reg
+)
+
+cent_3[
+  ,
+  alt_profile := srl_profile
+]
+
+cent_3[
+  ,
+  aligned_profile := srl_profile
+]
+
+cent_3[
+  ,
+  window_minutes := 3
+]
+
+cent_3[
+  ,
+  time_minutes :=
+    (window_id - 0.5) * 3
+]
+
+############################################################
+# 19.5 Five-Minute Centroids
+############################################################
+
+cent_5 <- build_centroids_from_solution(
+  wf_long = sens5_full$window_long,
+  assignments = sens5_full$assignments,
+  window_minutes = 5,
+  alignment = alignment_5
+)
+
+############################################################
+# 19.6 Combine Trajectories
+############################################################
+
+trajectory_stability <- rbindlist(
+  list(
+    cent_2,
+    cent_3,
+    cent_5
+  ),
+  fill = TRUE
+)
+
+trajectory_stability[
+  ,
+  window_label := factor(
+    paste0(window_minutes, "-minute"),
+    levels = c(
+      "2-minute",
+      "3-minute",
+      "5-minute"
+    )
+  )
+]
+
+############################################################
+# 19.7 Save Trajectory Data
+############################################################
+
+safe_write(
+  trajectory_stability,
+  "27_window_length_profile_trajectories.csv"
+)
+
+############################################################
+# 19.8 Temporal Trajectory Plot
+############################################################
+
+traj_plot_data <- trajectory_stability[
+  srl_process %in% c(
+    "Searching",
+    "Monitoring_Time_Constraints"
+  )
+]
+
+traj_plot_data[
+  ,
+  process_label := fifelse(
+    srl_process == "Searching",
+    "Searching",
+    "Time Monitoring"
+  )
+]
+
+traj_plot_data[
+  ,
+  profile_label := fifelse(
+    aligned_profile == "Profile_1",
+    "Search-Oriented Regulators",
+    "Time-Monitoring Regulators"
+  )
+]
+
+traj_plot_data[
+  ,
+  profile_label := factor(
+    profile_label,
+    levels = c(
+      "Search-Oriented Regulators",
+      "Time-Monitoring Regulators"
+    )
+  )
+]
+
+trajectory_plot <- ggplot(
+  traj_plot_data,
+  aes(
+    x = time_minutes,
+    y = mean_prop_active_time,
+    colour = process_label,
+    group = process_label
+  )
+) +
+  
+  geom_line(
+    linewidth = 1.1
+  ) +
+  
+  geom_point(
+    size = 1.4
+  ) +
+  
+  facet_grid(
+    window_label ~ profile_label
+  ) +
+  
+  scale_x_continuous(
+    breaks = seq(0, 45, 5),
+    limits = c(0, 45)
+  ) +
+  
+  labs(
+    x = "Task Time (Minutes)",
+    y = "Mean Proportion of Active Time",
+    colour = "Regulatory Process",
+    title = "Temporal Regulatory Trajectories Across Window Lengths"
+  ) +
+  
+  theme_bw(
+    base_size = 12
+  ) +
+  
+  theme(
+    legend.position = "bottom",
+    strip.text = element_text(
+      face = "bold"
+    ),
+    plot.title = element_text(
+      face = "bold",
+      hjust = 0.5
+    )
+  )
+
+ggsave(
+  filename = file.path(
+    OUT_DIR,
+    "27b_window_length_profile_trajectory_plot.png"
+  ),
+  plot = trajectory_plot,
+  width = 12,
+  height = 9,
+  dpi = 300
+)
+
+############################################################
+# 19.9 Process Dominance Across Window Lengths
+############################################################
+
+trajectory_dominance <- trajectory_stability[
+  ,
+  .(
+    mean_engagement = mean(
+      mean_prop_active_time,
+      na.rm = TRUE
+    )
+  ),
+  by = .(
+    window_minutes,
+    aligned_profile,
+    srl_process
+  )
+]
+
+setorder(
+  trajectory_dominance,
+  window_minutes,
+  aligned_profile,
+  -mean_engagement
+)
+
+trajectory_dominance[
+  ,
+  process_rank := seq_len(.N),
+  by = .(
+    window_minutes,
+    aligned_profile
+  )
+]
+
+safe_write(
+  trajectory_dominance,
+  "27c_window_length_process_dominance.csv"
+)
+
+############################################################
+# 19.10 Shape Similarity Across Window Lengths
+############################################################
+
+# Compare profile trajectories on a common 0-45 minute
+# time grid using linear interpolation.
+
+common_time_grid <- seq(
+  0,
+  TASK_MINUTES,
+  by = 0.5
+)
+
+interpolate_trajectory <- function(
+    data,
+    process_name
+) {
+  
+  tmp <- data[
+    srl_process == process_name
+  ][
+    order(time_minutes)
+  ]
+  
+  if (nrow(tmp) < 2) {
+    return(
+      rep(
+        NA_real_,
+        length(common_time_grid)
+      )
+    )
+  }
+  
+  approx(
+    x = tmp$time_minutes,
+    y = tmp$mean_prop_active_time,
+    xout = common_time_grid,
+    rule = 2
+  )$y
+}
+
+shape_similarity <- data.table()
+
+primary_profiles <- sort(
+  unique(cluster_assignment$srl_profile)
+)
+
+for (profile_name in primary_profiles) {
+  
+  for (wm in c(2, 5)) {
+    
+    ref <- trajectory_stability[
+      window_minutes == 3 &
+        aligned_profile == profile_name
+    ]
+    
+    alt <- trajectory_stability[
+      window_minutes == wm &
+        aligned_profile == profile_name
+    ]
+    
+    for (proc in regulatory_processes) {
+      
+      ref_values <- interpolate_trajectory(
+        ref,
+        proc
+      )
+      
+      alt_values <- interpolate_trajectory(
+        alt,
+        proc
+      )
+      
+      correlation <- if (
+        all(is.finite(ref_values)) &&
+        all(is.finite(alt_values)) &&
+        sd(ref_values) > 0 &&
+        sd(alt_values) > 0
+      ) {
+        cor(
+          ref_values,
+          alt_values
+        )
+      } else {
+        NA_real_
+      }
+      
+      rmse <- sqrt(
+        mean(
+          (ref_values - alt_values)^2,
+          na.rm = TRUE
+        )
+      )
+      
+      shape_similarity <- rbind(
+        shape_similarity,
+        data.table(
+          profile = profile_name,
+          comparison = paste0(
+            wm,
+            "min_vs_3min"
+          ),
+          srl_process = proc,
+          pearson_correlation = correlation,
+          rmse = rmse
+        )
+      )
+    }
+  }
+}
+
+safe_write(
+  shape_similarity,
+  "27d_window_length_shape_similarity.csv"
+)
+
+############################################################
+# 20. Consensus Clustering
+############################################################
+
+add_log(
+  "consensus",
+  "Computing bootstrap consensus clustering."
+)
+
+CONSENSUS_B <- 500L
+
+set.seed(202709)
+
+############################################################
+# 20.1 Prepare Consensus Matrices
+############################################################
+
+consensus_matrix <- matrix(
+  0,
+  nrow = n_students,
+  ncol = n_students
+)
+
+co_sample_matrix <- matrix(
+  0,
+  nrow = n_students,
+  ncol = n_students
+)
+
+full_dtw_matrix <- as.matrix(
+  dtw_dist
+)
+
+stopifnot(
+  nrow(full_dtw_matrix) == n_students
+)
+
+############################################################
+# 20.2 Bootstrap Consensus
+############################################################
+
+valid_consensus_iterations <- 0L
+
+for (b in seq_len(CONSENSUS_B)) {
+  
+  idx <- sample(
+    seq_len(n_students),
+    size = n_students,
+    replace = TRUE
+  )
+  
+  uniq_idx <- sort(
+    unique(idx)
+  )
+  
+  if (
+    length(uniq_idx) <= best_k + 2
+  ) {
+    next
+  }
+  
+  sub_dist <- as.dist(
+    full_dtw_matrix[
+      uniq_idx,
+      uniq_idx,
+      drop = FALSE
+    ]
+  )
+  
+  sub_fit <- tryCatch(
+    {
+      cluster::pam(
+        sub_dist,
+        k = best_k,
+        diss = TRUE
+      )
+    },
+    error = function(e) NULL
+  )
+  
+  if (is.null(sub_fit)) {
+    next
+  }
+  
+  valid_consensus_iterations <-
+    valid_consensus_iterations + 1L
+  
+  cl <- sub_fit$clustering
+  
+  ##########################################################
+  # Co-Sampling Counts
+  ##########################################################
+  
+  co_sample_matrix[
+    uniq_idx,
+    uniq_idx
+  ] <- co_sample_matrix[
+    uniq_idx,
+    uniq_idx
+  ] + 1
+  
+  ##########################################################
+  # Co-Clustering Counts
+  ##########################################################
+  
+  for (profile_id in unique(cl)) {
+    
+    members <- uniq_idx[
+      cl == profile_id
+    ]
+    
+    consensus_matrix[
+      members,
+      members
+    ] <- consensus_matrix[
+      members,
+      members
+    ] + 1
+  }
+  
+  if (b %% 25 == 0) {
+    
+    message(
+      "Consensus clustering: ",
+      b,
+      "/",
+      CONSENSUS_B,
+      " iterations completed."
+    )
+  }
+}
+
+############################################################
+# 20.3 Calculate Consensus Probabilities
+############################################################
+
+consensus_final <- matrix(
+  NA_real_,
+  nrow = n_students,
+  ncol = n_students
+)
+
+observed_pairs <- co_sample_matrix > 0
+
+consensus_final[
+  observed_pairs
+] <- consensus_matrix[
+  observed_pairs
+] / co_sample_matrix[
+  observed_pairs
+]
+
+diag(consensus_final) <- 1
+
+rownames(consensus_final) <-
+  temporal_wide_reg$user_id_clean
+
+colnames(consensus_final) <-
+  temporal_wide_reg$user_id_clean
+
+############################################################
+# 20.4 Save Consensus Matrix
+############################################################
+
+consensus_dt <- as.data.table(
+  consensus_final
+)
+
+consensus_dt[
+  ,
+  user_id_clean :=
+    temporal_wide_reg$user_id_clean
+]
+
+setcolorder(
+  consensus_dt,
+  "user_id_clean"
+)
+
+safe_write(
+  consensus_dt,
+  "28_consensus_matrix.csv",
+  max_print_rows = 10,
+  max_print_cols = 10
+)
+
+############################################################
+# 20.5 Individual Consensus Strength
+############################################################
+
+profile_numeric <- match(
+  temporal_wide_reg$user_id_clean,
+  cluster_assignment$user_id_clean
+)
+
+profile_numeric <- as.integer(
+  factor(
+    cluster_assignment$srl_profile[
+      profile_numeric
+    ]
+  )
+)
+
+consensus_strength <- rbindlist(
+  lapply(
+    seq_len(n_students),
+    function(i) {
+      
+      same_cluster <- which(
+        profile_numeric == profile_numeric[i]
+      )
+      
+      same_cluster <- setdiff(
+        same_cluster,
+        i
+      )
+      
+      diff_cluster <- which(
+        profile_numeric != profile_numeric[i]
+      )
+      
+      within_values <- consensus_final[
+        i,
+        same_cluster
+      ]
+      
+      between_values <- consensus_final[
+        i,
+        diff_cluster
+      ]
+      
+      data.table(
+        user_id_clean =
+          temporal_wide_reg$user_id_clean[i],
+        
+        srl_profile =
+          cluster_assignment$srl_profile[
+            match(
+              temporal_wide_reg$user_id_clean[i],
+              cluster_assignment$user_id_clean
+            )
+          ],
+        
+        within_consensus = if (
+          length(within_values) > 0 &&
+          any(is.finite(within_values))
+        ) {
+          mean(
+            within_values,
+            na.rm = TRUE
+          )
+        } else {
+          NA_real_
+        },
+        
+        between_consensus = if (
+          length(between_values) > 0 &&
+          any(is.finite(between_values))
+        ) {
+          mean(
+            between_values,
+            na.rm = TRUE
+          )
+        } else {
+          NA_real_
+        }
+      )
+    }
+  )
+)
+
+consensus_strength[
+  ,
+  consensus_separation :=
+    within_consensus - between_consensus
+]
+
+safe_write(
+  consensus_strength,
+  "28b_consensus_membership_strength.csv"
+)
+
+############################################################
+# 20.6 Consensus Summary
+############################################################
+
+consensus_summary <- consensus_strength[
+  ,
+  .(
+    n_students = .N,
+    
+    mean_within_consensus = mean(
+      within_consensus,
+      na.rm = TRUE
+    ),
+    
+    mean_between_consensus = mean(
+      between_consensus,
+      na.rm = TRUE
+    ),
+    
+    mean_consensus_separation = mean(
+      consensus_separation,
+      na.rm = TRUE
+    ),
+    
+    sd_consensus_separation = sd(
+      consensus_separation,
+      na.rm = TRUE
+    )
+  ),
+  by = srl_profile
+]
+
+consensus_summary[
+  ,
+  valid_bootstrap_iterations :=
+    valid_consensus_iterations
+]
+
+safe_write(
+  consensus_summary,
+  "28c_consensus_summary.csv"
+)
+
+############################################################
+# 20.7 Consensus Heatmap
+############################################################
+
+profile_order <- order(
+  profile_numeric
+)
+
+ordered_consensus <- consensus_final[
+  profile_order,
+  profile_order,
+  drop = FALSE
+]
+
+consensus_plot_data <- as.data.table(
+  as.table(ordered_consensus)
+)
+
+setnames(
+  consensus_plot_data,
+  c(
+    "student_1",
+    "student_2",
+    "consensus"
+  )
+)
+
+consensus_plot_data[
+  ,
+  x := as.integer(
+    factor(
+      student_1,
+      levels = rownames(ordered_consensus)
+    )
+  )
+]
+
+consensus_plot_data[
+  ,
+  y := as.integer(
+    factor(
+      student_2,
+      levels = colnames(ordered_consensus)
+    )
+  )
+]
+
+consensus_plot <- ggplot(
+  consensus_plot_data,
+  aes(
+    x = x,
+    y = y,
+    fill = consensus
+  )
+) +
+  
+  geom_raster() +
+  
+  scale_fill_gradient(
+    low = "white",
+    high = "steelblue4",
+    limits = c(0, 1),
+    na.value = "grey85"
+  ) +
+  
+  coord_equal() +
+  
+  labs(
+    x = "Students",
+    y = "Students",
+    fill = "Consensus",
+    title = "Bootstrap Consensus Clustering"
+  ) +
+  
+  theme_minimal(
+    base_size = 12
+  ) +
+  
+  theme(
+    axis.text = element_blank(),
+    axis.ticks = element_blank(),
+    panel.grid = element_blank(),
+    plot.title = element_text(
+      face = "bold",
+      hjust = 0.5
+    )
+  )
+
+ggsave(
+  filename = file.path(
+    OUT_DIR,
+    "28d_consensus_heatmap.png"
+  ),
+  plot = consensus_plot,
+  width = 9,
+  height = 8,
+  dpi = 300
+)
+
+############################################################
+# 21. Final Summary
+############################################################
+
+add_log(
+  "complete",
+  paste(
+    "All regulatory-only analyses completed successfully.",
+    "Outcome prediction was intentionally excluded."
+  )
+)
+
+safe_write(
+  analysis_log,
+  "00_analysis_log.csv"
+)
+
+message(
+  "\nDONE. Regulatory-only analysis complete.",
+  "\nAll CSV and figure outputs saved to: ",
+  OUT_DIR,
+  "\n"
+)
+
+############################################################

@@ -1,0 +1,6 @@
+k,method,mean_silhouette,min_cluster_size,max_cluster_size,acceptable_min_size,cluster_sizes
+2,PAM_DTW_RegulatoryOnly,0.148779783365138,122,479,TRUE,479;122
+3,PAM_DTW_RegulatoryOnly,0.112765788212944,109,381,TRUE,111;381;109
+4,PAM_DTW_RegulatoryOnly,0.133688677845685,49,371,TRUE,371;84;97;49
+5,PAM_DTW_RegulatoryOnly,0.119003549258423,45,310,TRUE,310;79;91;76;45
+6,PAM_DTW_RegulatoryOnly,0.0551157898724473,42,219,TRUE,219;63;87;73;117;42

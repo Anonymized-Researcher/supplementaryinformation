@@ -1,0 +1,2 @@
+mean_ari,sd_ari,ci_lower,ci_upper,min_ari,max_ari,valid_iterations
+0.203845194236135,0.377628261229386,-0.0343651590902628,1,-0.0510799980873911,1,100

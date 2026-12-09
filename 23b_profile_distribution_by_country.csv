@@ -1,0 +1,11 @@
+country_clean,srl_profile,N,country_total,profile_within_country_prop
+UAE,Profile_1,110,137,0.802919708029197
+UAE,Profile_2,27,137,0.197080291970803
+Australia,Profile_2,16,85,0.188235294117647
+Australia,Profile_1,69,85,0.811764705882353
+India,Profile_1,64,92,0.695652173913044
+India,Profile_2,28,92,0.304347826086957
+China,Profile_1,181,211,0.85781990521327
+China,Profile_2,30,211,0.14218009478673
+Brazil,Profile_1,55,76,0.723684210526316
+Brazil,Profile_2,21,76,0.276315789473684

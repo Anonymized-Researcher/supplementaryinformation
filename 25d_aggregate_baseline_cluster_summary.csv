@@ -1,0 +1,2 @@
+comparison,adjusted_rand_index,raw_agreement_after_one_to_one_alignment,aggregate_pam_silhouette,aggregate_cluster_sizes,n
+aggregate_only_PAM_k2_vs_temporal_DTW_profiles,0.0173333747557558,0.579034941763727,0.200956304628779,342;259,601

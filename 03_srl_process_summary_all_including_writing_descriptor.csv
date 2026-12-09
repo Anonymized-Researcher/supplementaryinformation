@@ -1,0 +1,8 @@
+srl_process,event_count,total_duration_ms,mean_duration_ms,median_duration_ms,unique_students,included_in_clustering
+Monitoring_Text_Annotations,5567,23895687,4292.38135440992,2058,379,TRUE
+Monitoring_Time_Constraints,3093,29502625,9538.51438732622,2975,519,TRUE
+Searching,9146,129133573,14119.1310955609,7262,593,TRUE
+Standards,724,1973659,2726.04834254144,1750.5,290,TRUE
+Surveying_Available_Resources,2420,11602945,4794.60537190083,1768,544,TRUE
+Surveying_Task_Requirement,1622,15437084,9517.31442663379,2644.5,492,TRUE
+Writing_Related_Operations,7150,278971249,39016.9579020979,5779.5,601,FALSE

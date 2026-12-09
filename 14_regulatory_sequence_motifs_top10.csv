@@ -1,0 +1,41 @@
+srl_profile,ngram,motif,learner_count,profile_n,support
+Profile_1,2,Inactive -> Inactive,405,479,0.845511482254697
+Profile_1,2,Searching -> Searching,396,479,0.826722338204593
+Profile_1,2,Searching -> Inactive,396,479,0.826722338204593
+Profile_1,2,Inactive -> Searching,289,479,0.603340292275574
+Profile_1,2,Searching -> Monitoring_Time_Constraints,188,479,0.392484342379958
+Profile_1,2,Monitoring_Time_Constraints -> Inactive,168,479,0.350730688935282
+Profile_1,2,Inactive -> Monitoring_Time_Constraints,162,479,0.338204592901879
+Profile_1,2,Monitoring_Time_Constraints -> Searching,139,479,0.290187891440501
+Profile_1,2,Searching -> Monitoring_Text_Annotations,105,479,0.219206680584551
+Profile_1,2,Monitoring_Text_Annotations -> Searching,100,479,0.208768267223382
+Profile_1,3,Inactive -> Inactive -> Inactive,314,479,0.65553235908142
+Profile_1,3,Searching -> Searching -> Inactive,290,479,0.605427974947808
+Profile_1,3,Searching -> Inactive -> Inactive,288,479,0.60125260960334
+Profile_1,3,Searching -> Searching -> Searching,271,479,0.565762004175365
+Profile_1,3,Inactive -> Searching -> Searching,171,479,0.356993736951983
+Profile_1,3,Inactive -> Inactive -> Searching,155,479,0.323590814196242
+Profile_1,3,Searching -> Inactive -> Searching,155,479,0.323590814196242
+Profile_1,3,Inactive -> Searching -> Inactive,135,479,0.281837160751566
+Profile_1,3,Searching -> Searching -> Monitoring_Time_Constraints,119,479,0.248434237995825
+Profile_1,3,Monitoring_Time_Constraints -> Inactive -> Inactive,103,479,0.215031315240084
+Profile_2,2,Monitoring_Time_Constraints -> Inactive,95,122,0.778688524590164
+Profile_2,2,Searching -> Monitoring_Time_Constraints,92,122,0.754098360655738
+Profile_2,2,Inactive -> Monitoring_Time_Constraints,91,122,0.745901639344262
+Profile_2,2,Monitoring_Time_Constraints -> Monitoring_Time_Constraints,91,122,0.745901639344262
+Profile_2,2,Inactive -> Inactive,87,122,0.713114754098361
+Profile_2,2,Searching -> Searching,84,122,0.688524590163934
+Profile_2,2,Monitoring_Time_Constraints -> Searching,74,122,0.60655737704918
+Profile_2,2,Searching -> Inactive,73,122,0.598360655737705
+Profile_2,2,Inactive -> Searching,56,122,0.459016393442623
+Profile_2,2,Searching -> Monitoring_Text_Annotations,23,122,0.188524590163934
+Profile_2,3,Monitoring_Time_Constraints -> Inactive -> Inactive,59,122,0.483606557377049
+Profile_2,3,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Inactive,55,122,0.450819672131148
+Profile_2,3,Searching -> Searching -> Monitoring_Time_Constraints,52,122,0.426229508196721
+Profile_2,3,Inactive -> Inactive -> Inactive,51,122,0.418032786885246
+Profile_2,3,Searching -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,48,122,0.39344262295082
+Profile_2,3,Inactive -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,47,122,0.385245901639344
+Profile_2,3,Monitoring_Time_Constraints -> Monitoring_Time_Constraints -> Monitoring_Time_Constraints,46,122,0.377049180327869
+Profile_2,3,Searching -> Searching -> Searching,41,122,0.336065573770492
+Profile_2,3,Inactive -> Monitoring_Time_Constraints -> Inactive,39,122,0.319672131147541
+Profile_2,3,Inactive -> Inactive -> Monitoring_Time_Constraints,39,122,0.319672131147541
